@@ -1,0 +1,72 @@
+:root {
+  /* Color Palette - Surfaces & Backgrounds */
+  --bg: #101018;
+  --bg-deep: #0C0C14;
+  --surface: #191923;
+  --surface-raised: #20202D;
+  --tag-bg: #242132;
+  --cta-bg: #1B1728;
+
+  /* Typography Colors */
+  --text: #F4F2FA;
+  --heading: #E8E5F0;
+  --muted: #A6A3B5;
+  --subtle: #858195;
+  --link: #B8A0FF;
+  --on-accent: #171122;
+
+  /* Accent & Purple Shades */
+  --accent: #A78BFA;
+  --accent-light: #B8A0FF;
+  --purple: #8B5CF6;
+  --purple-strong: #7C3AED;
+  --purple-deep: #4C1D95;
+  --lavender-pale: #DDD6FE;
+
+  /* Turquoise & Teal Shades */
+  --teal: #5EEAD4;
+  --teal-mid: #2DD4BF;
+  --teal-dark: #14B8A6;
+  --teal-surface: #102A2A;
+
+  /* Borders & Dividers */
+  --border: #2B293A;
+  --divider: #232230;
+  --border-accent: #574574;
+  --border-button: #3B354C;
+
+  /* Effects & Glows */
+  --hero-glow: rgba(139, 92, 246, 0.18);
+  --decorative-glow: rgba(167, 139, 250, 0.25);
+  --surface-highlight: rgba(255, 255, 255, 0.03);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  --decorative-shadow: 0 16px 48px rgba(0, 0, 0, 0.40);
+
+  /* Layout & Sizing */
+  --content-max-width: 1160px;
+  --gutter-mobile: 20px;
+  --gutter-tablet: 32px;
+  --gutter-desktop: 40px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing Scale (8px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
