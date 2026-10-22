@@ -1,8 +1,8 @@
 .hero {
   position: relative;
-  padding-top: var(--space-12);
-  padding-bottom: var(--space-16);
-  min-height: calc(100vh - 80px);
+  padding-top: 60px;
+  padding-bottom: 60px;
+  min-height: auto;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -10,8 +10,8 @@
 
 @media (min-width: 1024px) {
   .hero {
-    padding-top: var(--space-16);
-    padding-bottom: var(--space-24);
+    padding-top: 96px;
+    padding-bottom: 96px;
   }
 }
 
@@ -106,23 +106,26 @@
 
 /* Heading & Typography */
 .title {
-  font-size: clamp(2.35rem, 5.2vw, 4.25rem);
+  font-size: clamp(2.25rem, 5vw, 4rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   color: var(--heading);
   margin-bottom: var(--space-3);
-  word-break: break-word;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .role {
   display: block;
-  font-size: clamp(1.85rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 3.8vw, 2.75rem);
   font-weight: 600;
-  line-height: 1.18;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--accent);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .intro {
@@ -130,6 +133,51 @@
   line-height: 1.65;
   color: var(--muted);
   max-width: 540px;
+  margin-bottom: var(--space-8);
+}
+
+/* Call to Action Group */
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--purple-strong) 100%);
+  color: var(--on-accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 16px rgba(167, 139, 250, 0.28);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(167, 139, 250, 0.4);
+  filter: brightness(1.05);
+}
+
+.primaryCta:active {
+  transform: translateY(0);
+}
+
+.ctaArrow {
+  font-size: 1.1em;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.primaryCta:hover .ctaArrow {
+  transform: translate(2px, -2px);
 }
 
 /* Decorative Artwork Container */

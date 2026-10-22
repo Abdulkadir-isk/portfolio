@@ -5,7 +5,9 @@ export interface PortfolioIdentity {
   githubUrl?: string;
   linkedinUrl?: string;
   siteUrl?: string;
+  allProjectsUrl?: string;
   technologies: string[];
+  projects: ProjectItem[];
   experience: ExperienceItem[];
 }
 
@@ -26,6 +28,7 @@ export interface ProjectItem {
   image?: string;
   imageAlt?: string;
   demoUrl?: string;
+  repoUrl?: string;
   sourceUrl?: string;
   isSample: boolean;
 }

@@ -23,6 +23,11 @@ export const Header: React.FC = () => {
                   {t.nav.home}
                 </a>
               </li>
+              <li>
+                <a href="#projects" className={styles.navLink}>
+                  {t.nav.projects}
+                </a>
+              </li>
             </ul>
           </nav>
         </div>
