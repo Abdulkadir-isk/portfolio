@@ -1,9 +1,9 @@
 # Yazılım Geliştirici Portföyü — Proje İlerleme Raporu
 
-**Rapor sürümü:** 2.0  
-**Son güncelleme:** 23 Ekim 2026, 01:15  
-**Mevcut durum:** İterasyon 1, İterasyon 2 ve İterasyon 3 tamamlandı.  
-**Sonraki aşama:** İterasyon 4 — İletişim, Footer ve tam navigasyon.  
+**Rapor sürümü:** 3.0  
+**Son güncelleme:** 23 Ekim 2026, 19:30  
+**Mevcut durum:** İterasyon 1, İterasyon 2, İterasyon 3 ve İterasyon 4 tamamlandı.  
+**Sonraki aşama:** İterasyon 5 — Bütünleşik kalite kontrolleri.  
 
 ## Proje Durumu Özeti
 
@@ -12,7 +12,7 @@
 | 1 | Tamamlandı | Temel altyapı, TR/EN dil desteği, Header, mobil menü ve Hero bölümü kuruldu; ilk commit yapıldı. |
 | 2 | Tamamlandı | Hero iyileştirildi; TechStrip ve Projeler bölümü eklendi; navigasyon ve TR/EN destek güncellendi. |
 | 3 | Tamamlandı | Hakkımda, TÜBİTAK araştırma vurgusu, eğitim, teknoloji kategorileri ve gruplanmış deneyimler eklendi. |
-| 4 | Planlandı | İletişim, Footer ve tam navigasyon. |
+| 4 | Tamamlandı | İletişim bölümü, kopyalanabilir e-posta alanı, Footer bileşeni, Hero CTA bağlantıları, Header/MobileNav tam navigasyonu eklendi. |
 | 5 | Planlandı | Bütünleşik kalite kontrolleri. |
 | 6 | Planlandı | Yayın ve teslim. |
 | 7 | Planlandı | Görsel iyileştirme, animasyonlar ve Hero mor SVG objesinin yeniden tasarımı. |
@@ -114,7 +114,7 @@ Aşağıdaki ilkeler benimsenmiştir:
 | İterasyon 1 | Tamamlandı |
 | İterasyon 2 | Tamamlandı |
 | İterasyon 3 | Planlandı; uygulanmadı |
-| İterasyon 4 | Planlandı; uygulanmadı |
+| İterasyon 4 | Tamamlandı |
 | İterasyon 5 | Planlandı; uygulanmadı |
 | İterasyon 6 | Planlandı; uygulanmadı |
 | İterasyon 7 | Planlandı; uygulanmadı |
@@ -706,18 +706,69 @@ Doğrulanan maddeler:
 | GitHub’a gönderim | Yapılmadı |
 | Yayın | Yapılmadı |
 
-## 10. Sonraki Aşamalar
+## 10. Tamamlanan İterasyon 4
 
-### İterasyon 4 — İletişim, Footer ve Tam Navigasyon
+### 10.1. İterasyon 4 Hedefi
+İterasyon 4'ün hedefi; `#contact` hedefli İletişim bölümünün kurulması, e-posta ve profesyonel ağ bağlantılarının eklenmesi, kopyalanabilir e-posta metninin sunulması, Footer bileşeninin oluşturulması, Hero CTA butonlarının ("Projelerimi incele" ve "İletişime geç") ilgili bölümlere tam bağlanması ve Header/MobileNav navigasyonunun tamamlanmasıdır.
 
-- `#contact` hedefli İletişim bölümünün oluşturulması.
-- E-posta aksiyonunun eklenmesi.
-- Sağlanan gerçek sosyal bağlantıların yerleştirilmesi.
-- Footer’ın oluşturulması.
-- Oluşturulan bölümlere göre Header ve mobil navigasyonun tamamlanması.
-- İletişim bölümü oluştuktan sonra Hero iletişim butonunun eklenmesi.
-- Yer tutucu kimlik bilgilerinin gerçek bilgilerle değiştirilmesi.
-- Sayfa içi bağlantıların ve dış bağlantıların kontrol edilmesi.
+### 10.2. Uygulanan Değişiklikler
+- `src/data/portfolio.ts` içine e-posta, GitHub ve LinkedIn bağlantı alanları entegre edildi.
+- `src/i18n/types.ts`, `src/i18n/tr.ts` ve `src/i18n/en.ts` dosyaları İletişim, Footer, Header navigasyon ve Hero buton metinleri ile güncellendi.
+- `src/sections/Contact/Contact.tsx` ve `Contact.css` oluşturuldu; semantik `<section id="contact">` eklendi.
+- `src/components/Footer/Footer.tsx` ve `Footer.css` oluşturuldu; telif satırı, monogram marka bağlantısı, sosyal ikonlar ve başa dön bağlantısı yerleştirildi.
+- `src/sections/Hero/Hero.tsx` ve `Hero.module.css` içinde "Projelerimi incele" (`#projects`) ve "İletişime geç" (`#contact`) butonları erişilebilir ve odaklanabilir bağlantılara dönüştürüldü.
+- `src/components/Header/Header.tsx` ve `src/components/MobileNav/MobileNav.tsx` içine "İletişim" (`#contact`) bağlantısı eklendi.
+- `src/App.tsx` akışı güncellenerek `Footer` bileşeni semantik olarak `<main>` sonrasına dahil edildi.
+
+### 10.3. İletişim Bölümü
+- Semantik `<section id="contact">` ve `<h2>` başlığı ile kuruldu.
+- E-posta butonu doğrudan `mailto:` protokolüyle çalışacak şekilde yapılandırıldı.
+- E-posta butonunun hemen altında `portfolioData.email` adresini içeren düz metin alanı oluşturuldu (`user-select: all` ile tek tıkla kopyalanabilir).
+- LinkedIn ve GitHub dış bağlantıları `target="_blank"` ve `rel="noopener noreferrer"` ile güvenli biçimde bağlandı.
+- Mobilde dikey yığılan, geniş ekranlarda yatay hizalanan duyarlı kart düzeni uygulandı.
+
+### 10.4. Footer
+- Sayfanın en altında semantik `<footer>` olarak konumlandırıldı.
+- "AS" monogramlı ana sayfaya dönüş marka logosu (`#home`) eklendi.
+- E-posta, LinkedIn ve GitHub için anlamlı `aria-label` değerlerine sahip buton bağlantıları yerleştirildi.
+- Dinamik yıl (`new Date().getFullYear()`) içeren telif satırı eklendi.
+- Sayfanın en üstüne yumuşak kaydıran "Başa dön" (`#home`) bağlantısı eklendi.
+
+### 10.5. Hero CTA Güncellemeleri
+- "Projelerimi incele" butonu `#projects` bölümüne doğrudan bağlandı.
+- "İletişime geç" ikincil butonu `#contact` bölümüne doğrudan bağlandı.
+- Butonlar tam klavye erişilebilirliği (`:focus-visible`), dokunmatik hedef büyüklüğü (min. 48px) ve yumuşak kaydırma uyumluluğu ile yapılandırıldı.
+
+### 10.6. Header Güncellemeleri
+- Masaüstü Header menüsüne "İletişim" (`#contact`) bağlantısı eklendi.
+- Mobil menü (`MobileNav`) çekmecesine "İletişim" bağlantısı eklendi.
+- Mobil menü bağlantısına tıklandığında menünün otomatik kapanma davranışı korundu.
+
+### 10.7. Erişilebilirlik İyileştirmeleri
+- Tüm buton ve bağlantılara anlamlı `aria-label` tanımlandı.
+- Tüm ikon SVG'lerine `aria-hidden="true"` ve `focusable="false"` öznitelikleri verildi.
+- Dış bağlantılara güvenlik ve gizlilik için `rel="noopener noreferrer"` uygulandı.
+- Odaklanabilir tüm öğelerde görünür odak çerçevesi (`outline`) sağlandı.
+- `prefers-reduced-motion` durumunda yumuşak kaydırma tarayıcı varsayılanına saygı gösterecek şekilde korundu.
+
+### 10.8. Test ve Doğrulama Sonuçları
+- `npm run lint`: ESLint sıfır hata ve sıfır uyarı ile tamamlandı.
+- `npm run typecheck`: TypeScript tip kontrolü sıfır hata ile tamamlandı.
+- `npm test`: 4/4 birim test başarıyla geçti (çift dilli anahtar eşitliği, kimlik verisi, çeviriler).
+- `npm run build`: Vite üretim derlemesi (57 modül) hatasız tamamlandı.
+- Geliştirme sunucusu: `http://localhost:3000/` adresinde başarıyla çalışıyor (`200 OK`).
+
+### 10.9. Bilinen Sınırlamalar ve Sonraki Adımlar
+- **Kapsam Dışı Bırakılanlar:** Çalışan iletişim formu backend sunucusu, harici e-posta gönderme API'si, bağımsız proje detay sayfaları ve tema değiştirici (dark mode toggle) bu iterasyona dahil edilmemiştir.
+- **Sonraki Adımlar:**
+  - İterasyon 5: Bütünleşik kalite kontrolleri (ekran genişlikleri, tarayıcı uyumluluğu, Lighthouse denetimleri).
+  - İterasyon 6: Canlı yayın ve teslim hazırlıkları.
+  - İterasyon 7: Görsel tasarım ince ayarları ve Hero mor SVG objesinin yeniden tasarımı.
+  - İterasyon 8: Kişisel AI chatbot / portföy asistanı.
+
+---
+
+## 11. Sonraki Aşamalar
 
 ### İterasyon 5 — Bütünleşik Kalite Kontrolleri
 
