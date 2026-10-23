@@ -8,7 +8,9 @@ export interface TranslationSchema {
   nav: {
     skipToContent: string;
     home: string;
+    about: string;
     projects: string;
+    experience: string;
     languageSelectorLabel: string;
     menuToggleOpenAria: string;
     menuToggleCloseAria: string;
@@ -23,6 +25,8 @@ export interface TranslationSchema {
   };
   techStrip: {
     label: string;
+    coreBadge: string;
+    learningBadge: string;
   };
   projects: {
     title: string;
@@ -39,6 +43,81 @@ export interface TranslationSchema {
       tasks: {
         title: string;
         description: string;
+      };
+    };
+  };
+  about: {
+    title: string;
+    bioParagraphs: string[];
+    research: {
+      title: string;
+      badge: string;
+      description: string;
+    };
+    skills: {
+      coreTitle: string;
+      coreItems: string[];
+      learningTitle: string;
+      learningItems: string[];
+      interestsTitle: string;
+      interestsItems: string[];
+    };
+    education: {
+      title: string;
+      degree: string;
+      university: string;
+      dates: string;
+      location: string;
+    };
+  };
+  experience: {
+    title: string;
+    certificateLabel: string;
+    organizations: {
+      softwarePersona: {
+        name: string;
+        roles: {
+          intern: {
+            title: string;
+            dates: string;
+            location: string;
+            bullets: string[];
+          };
+        };
+      };
+      hsd: {
+        name: string;
+        roles: {
+          vp: {
+            title: string;
+            dates: string;
+            location: string;
+            bullets: string[];
+          };
+          member: {
+            title: string;
+            dates: string;
+            location: string;
+            bullets: string[];
+          };
+        };
+      };
+      habitat: {
+        name: string;
+        roles: {
+          ai: {
+            title: string;
+            dates: string;
+            location: string;
+            bullets: string[];
+          };
+          scratch: {
+            title: string;
+            dates: string;
+            location: string;
+            bullets: string[];
+          };
+        };
       };
     };
   };

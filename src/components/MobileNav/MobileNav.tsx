@@ -90,11 +90,29 @@ export const MobileNav: React.FC<MobileNavProps> = ({ onNavigate }) => {
           </li>
           <li className={styles.navItem}>
             <a
+              href="#about"
+              className={styles.navLink}
+              onClick={handleLinkClick}
+            >
+              {t.nav.about}
+            </a>
+          </li>
+          <li className={styles.navItem}>
+            <a
               href="#projects"
               className={styles.navLink}
               onClick={handleLinkClick}
             >
               {t.nav.projects}
+            </a>
+          </li>
+          <li className={styles.navItem}>
+            <a
+              href="#experience"
+              className={styles.navLink}
+              onClick={handleLinkClick}
+            >
+              {t.nav.experience}
             </a>
           </li>
         </ul>

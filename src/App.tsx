@@ -5,6 +5,8 @@ import { Header } from './components/Header/Header';
 import { Hero } from './sections/Hero/Hero';
 import { TechStrip } from './sections/TechStrip/TechStrip';
 import { Projects } from './sections/Projects/Projects';
+import { About } from './sections/About/About';
+import { Experience } from './sections/Experience/Experience';
 
 const PortfolioApp: React.FC = () => {
   const { t } = useLanguage();
@@ -19,6 +21,8 @@ const PortfolioApp: React.FC = () => {
         <Hero />
         <TechStrip />
         <Projects />
+        <About />
+        <Experience />
       </main>
     </>
   );

@@ -1,0 +1,191 @@
+.experience {
+  position: relative;
+  padding: 64px 0 88px 0;
+}
+
+@media (min-width: 1024px) {
+  .experience {
+    padding: 88px 0 112px 0;
+  }
+}
+
+.sectionTitle {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-8);
+}
+
+.groupList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.orgCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+@media (min-width: 640px) {
+  .orgCard {
+    padding: 32px;
+  }
+}
+
+.orgCard:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--card-shadow);
+}
+
+.orgHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--divider);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.orgName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--heading);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  letter-spacing: -0.015em;
+}
+
+.orgIcon {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.rolesWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  position: relative;
+}
+
+/* Subtle vertical connector between multiple roles */
+.hasMultipleRoles .roleItem:not(:last-child) {
+  padding-bottom: var(--space-6);
+  border-bottom: 1px dashed var(--divider);
+}
+
+.roleItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.roleHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .roleHeader {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+.roleTitle {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--accent-light);
+  line-height: 1.35;
+}
+
+.roleMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  flex-wrap: wrap;
+}
+
+.dateBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background-color: var(--tag-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.locationText {
+  font-size: 0.8125rem;
+  color: var(--subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.certificateLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background-color: rgba(94, 234, 212, 0.08);
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--teal);
+  text-decoration: none;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.certificateLink:hover {
+  background-color: rgba(94, 234, 212, 0.18);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.bulletList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bulletItem {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.bulletItem::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent);
+}
