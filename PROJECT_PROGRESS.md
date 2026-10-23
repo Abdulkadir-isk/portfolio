@@ -2,8 +2,8 @@
 
 **Rapor sürümü:** 2.0  
 **Son güncelleme:** 23 Ekim 2026, 01:15  
-**Mevcut durum:** İterasyon 1 ve İterasyon 2 tamamlandı.  
-**Sonraki aşama:** İterasyon 3 — Hakkımda ve teknik profil.
+**Mevcut durum:** İterasyon 1, İterasyon 2 ve İterasyon 3 tamamlandı.  
+**Sonraki aşama:** İterasyon 4 — İletişim, Footer ve tam navigasyon.  
 
 ## Proje Durumu Özeti
 
@@ -11,7 +11,7 @@
 |---|---|---|
 | 1 | Tamamlandı | Temel altyapı, TR/EN dil desteği, Header, mobil menü ve Hero bölümü kuruldu; ilk commit yapıldı. |
 | 2 | Tamamlandı | Hero iyileştirildi; TechStrip ve Projeler bölümü eklendi; navigasyon ve TR/EN destek güncellendi. |
-| 3 | Planlandı | Hakkımda ve teknik profil. |
+| 3 | Tamamlandı | Hakkımda, TÜBİTAK araştırma vurgusu, eğitim, teknoloji kategorileri ve gruplanmış deneyimler eklendi. |
 | 4 | Planlandı | İletişim, Footer ve tam navigasyon. |
 | 5 | Planlandı | Bütünleşik kalite kontrolleri. |
 | 6 | Planlandı | Yayın ve teslim. |
@@ -623,17 +623,90 @@ Planlanan ancak henüz yapılmayan işler, tamamlanmış işler bölümüne ekle
 
 ---
 
+## 9. Tamamlanan İterasyon 3
+
+### 9.1. İterasyon Bilgileri
+
+| Alan | Bilgi |
+|---|---|
+| İterasyon adı | Hakkımda, Araştırma, Eğitim ve Deneyim Bölümleri |
+| Durum | Tamamlandı |
+| Kapsam | TechStrip güncellemesi, Hakkımda, TÜBİTAK araştırma vurgusu, teknoloji kategorileri, eğitim, gruplanmış deneyimler, navigasyon ve TR/EN destek |
+| Kapsam dışı | İletişim, Footer, yayın, AI chatbot |
+| Sonuç | Otomatik kontroller ve kullanıcı tarayıcı kontrolleri başarılı |
+
+### 9.2. Yapılan İşler
+
+- TechStrip bölümü `Python · Java · React · SQL` teknolojileriyle güncellendi.
+- Python ve Java “Core” / “Güçlü” rozetiyle, React ve SQL “Learning” / “Öğreniliyor” rozetiyle gösterildi.
+- Sade inline SVG ikonlar kullanıldı; mobilde `flex-wrap` davranışı korundu.
+- `#about` hedefli Hakkımda bölümü oluşturuldu.
+- Türkçe ve İngilizce biyografi metinleri eklendi.
+- TÜBİTAK 2209-A derin öğrenme araştırması ayrı “Araştırma” / “Research” vurgusu olarak eklendi.
+- Teknoloji ve ilgi alanları kategorilere ayrıldı:
+  - Güçlü olunan teknolojiler: Python, Java, Kotlin.
+  - Öğrenilmekte olan teknolojiler: React, SQL.
+  - İlgi alanları: Yapay Zekâ, Makine Öğrenmesi, Mobil Uygulama Geliştirme.
+- Eğitim bilgisi eklendi: İnönü Üniversitesi, Bilgisayar Mühendisliği Lisansı, 08/2023 – 07/2028, Malatya.
+- `#experience` hedefli Deneyim bölümü oluşturuldu.
+- Deneyimler kurumlara göre gruplandı.
+- Software Persona grubunda Software Engineering Intern rolü ve sertifika bağlantısı eklendi.
+- Huawei Student Developers (HSD) İnönü grubunda Vice President of Social Media ve Social Media and Design Team Member rolleri tek grup altında birleştirildi.
+- Habitat Association grubunda Artificial Intelligence Tools Instructor ve Scratch Instructor rolleri tek grup altında birleştirildi.
+- Gerçek Google Drive sertifika bağlantıları ilgili deneyim kartlarına eklendi.
+- Dış bağlantılar `target="_blank"` ve `rel="noopener noreferrer"` ile açılacak şekilde yapılandırıldı.
+- Header ve mobil menüye Hakkımda ve Deneyim bağlantıları eklendi.
+- `#contact` bağlantısı eklenmedi.
+- TR/EN çeviri tipleri, Türkçe ve İngilizce çeviri dosyaları güncellendi.
+- Hakkımda, araştırma, eğitim, teknoloji kategorileri, deneyim grupları, roller ve sertifika bağlantıları için tipli veri modeli güncellendi.
+- Uygulama akışı Hero -> TechStrip -> Projects -> About -> Experience sırasına göre güncellendi.
+- Gerçek isim ve monogram bilgisi verilmediği için “Ad Soyad” ve “AS” yer tutucuları korundu.
+
+### 9.3. Otomatik Kontrol Sonuçları
+
+| Komut | Sonuç | Not |
+|---|---|---|
+| `npm test` | Başarılı | 4/4 birim test geçti. |
+| `npm run typecheck` | Başarılı | TypeScript tip kontrolü sıfır hata ile tamamlandı. |
+| `npm run lint` | Başarılı | ESLint sıfır hata ve sıfır uyarı ile tamamlandı. |
+| `npm run build` | Başarılı | Vite üretim derlemesi 55 modül ile hatasız tamamlandı. |
+| Geliştirme sunucusu | Aktif | `http://localhost:3000/` adresinde HTTP 200 yanıtı alındı. |
+
+### 9.4. Kullanıcı Tarayıcı Kontrolleri
+
+Kullanıcı tarafından yapılan kontroller sonucunda herhangi bir sorun tespit edilmedi.
+
+Doğrulanan maddeler:
+
+- TR/EN dil geçişinde tüm yeni içerikler doğru şekilde güncelleniyor.
+- Header ve mobil menü üzerinden Hakkımda ve Deneyim bölümlerine erişim çalışıyor.
+- TÜBİTAK 2209-A araştırma vurgusu doğru görüntüleniyor.
+- Teknoloji kategorileri ve eğitim bilgisi doğru görüntüleniyor.
+- Software Persona, HSD İnönü ve Habitat Association deneyim grupları doğru sıralanıyor.
+- HSD ve Habitat altındaki birden fazla rol tek grup içinde görüntüleniyor.
+- Google Drive sertifika bağlantıları doğru şekilde açılıyor.
+- Mobil ve masaüstü görünümlerde yatay taşma sorunu gözlemlenmedi.
+- Yeni bölümler mevcut koyu, lavanta/mor ve turkuaz tasarım diliyle uyumlu görünüyor.
+
+### 9.5. Açık Maddeler
+
+- Gerçek isim ve monogram bilgisi henüz eklenmedi.
+- İletişim bölümü ve Footer henüz oluşturulmadı.
+- GitHub profili ve “Tüm projeler” için gerçek dış bağlantı henüz eklenmedi.
+- Kartlardaki “İncele” butonları gerçek proje bağlantıları eklenene kadar pasif kalacak.
+- Hero’daki mor SVG dekoratif obje ayrı bir görsel iyileştirme iterasyonunda yeniden tasarlanacaktır.
+- Chatbot/portföy asistanı, temel portföy ve yayın tamamlandıktan sonra ayrı bir iterasyonda değerlendirilecektir.
+
+### 9.6. Git Durumu
+
+| Konu | Durum |
+|---|---|
+| İterasyon 3 kod commit’i | Yapıldı |
+| Rapor güncellemesi | Bu bölüm eklendikten sonra ayrı commit ile kaydedilecek |
+| GitHub’a gönderim | Yapılmadı |
+| Yayın | Yapılmadı |
+
 ## 10. Sonraki Aşamalar
-
-### İterasyon 3 — Hakkımda ve Teknik Profil
-
-- Hakkımda bölümünün oluşturulması.
-- Gerçek biyografi bilgilerinin yerleştirilmesi.
-- Türkçe ve İngilizce metinlerin hazırlanması.
-- Teknoloji ve yeteneklerin kategorilere ayrılması.
-- Veri sağlanması hâlinde Deneyim bölümünün eklenmesi.
-- Veri bulunmuyorsa boş veya uydurma deneyim alanı oluşturulmaması.
-- Mobil ve masaüstü düzenlerinin kontrol edilmesi.
 
 ### İterasyon 4 — İletişim, Footer ve Tam Navigasyon
 
