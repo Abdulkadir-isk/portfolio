@@ -180,6 +180,33 @@
   transform: translate(2px, -2px);
 }
 
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-button);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.secondaryCta:hover {
+  transform: translateY(-2px);
+  background-color: var(--tag-bg);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.secondaryCta:active {
+  transform: translateY(0);
+}
+
 /* Decorative Artwork Container */
 .artContainer {
   display: flex;

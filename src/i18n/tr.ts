@@ -11,6 +11,7 @@ export const tr: TranslationSchema = {
     about: 'Hakkımda',
     projects: 'Projeler',
     experience: 'Deneyim',
+    contact: 'İletişim',
     languageSelectorLabel: 'Dil seçimi',
     menuToggleOpenAria: 'Menüyü aç',
     menuToggleCloseAria: 'Menüyü kapat',
@@ -21,6 +22,7 @@ export const tr: TranslationSchema = {
     role: 'Yazılım Geliştirici',
     intro: 'Fikirleri sade, güçlü ve kullanışlı dijital deneyimlere dönüştürüyorum.',
     viewProjects: 'Projelerimi incele',
+    contact: 'İletişime geç',
     artworkAriaLabel: 'Dekoratif mor geometrik görsel',
   },
   techStrip: {
@@ -143,6 +145,17 @@ export const tr: TranslationSchema = {
         },
       },
     },
+  },
+  contact: {
+    title: 'İletişime geçin',
+    description: 'Yeni projeler, iş birlikleri veya yazılım geliştirme fırsatları için bana ulaşabilirsiniz.',
+    emailButton: 'E-posta gönder',
+    linkedinButton: 'LinkedIn profilimi görüntüle',
+    githubButton: 'GitHub projelerimi incele',
+  },
+  footer: {
+    copyrightTemplate: '© {year} Abdulkadir Işık. Tüm hakları saklıdır.',
+    backToTop: 'Başa dön',
   },
   common: {
     trLabel: 'Türkçe',

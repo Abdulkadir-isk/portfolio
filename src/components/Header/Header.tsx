@@ -38,6 +38,11 @@ export const Header: React.FC = () => {
                   {t.nav.experience}
                 </a>
               </li>
+              <li>
+                <a href="#contact" className={styles.navLink}>
+                  {t.nav.contact}
+                </a>
+              </li>
             </ul>
           </nav>
         </div>

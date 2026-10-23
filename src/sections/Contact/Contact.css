@@ -1,0 +1,169 @@
+/* Contact Section Styles */
+.contact-section {
+  position: relative;
+  padding: 64px 0 96px 0;
+}
+
+@media (min-width: 1024px) {
+  .contact-section {
+    padding: 88px 0 120px 0;
+  }
+}
+
+.contact-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(25, 25, 35, 0.95) 0%, rgba(32, 32, 45, 0.85) 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-card);
+  padding: 32px 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .contact-card {
+    padding: 44px 40px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+}
+
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  max-width: 580px;
+}
+
+.contact-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-3);
+  line-height: 1.2;
+}
+
+.contact-description {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .contact-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    width: auto;
+  }
+}
+
+.contact-email-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+@media (max-width: 639px) {
+  .contact-email-group {
+    width: 100%;
+  }
+
+  .contact-email-group .contact-btn {
+    width: 100%;
+  }
+}
+
+.contact-email-text {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  user-select: all;
+  letter-spacing: 0.01em;
+  padding-left: 2px;
+  word-break: break-all;
+  font-family: inherit;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+}
+
+.contact-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.contact-btn-email {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--purple-strong) 100%);
+  color: var(--on-accent);
+  border: 1px solid transparent;
+  box-shadow: 0 4px 16px rgba(167, 139, 250, 0.28);
+}
+
+.contact-btn-email:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(167, 139, 250, 0.4);
+  filter: brightness(1.05);
+}
+
+.contact-btn-email:active {
+  transform: translateY(0);
+}
+
+.contact-btn-secondary {
+  background-color: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border-button);
+}
+
+.contact-btn-secondary:hover {
+  background-color: var(--tag-bg);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.contact-btn-secondary:active {
+  transform: translateY(0);
+}
+
+.contact-btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.contact-arrow {
+  font-size: 1.05em;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.contact-btn:hover .contact-arrow {
+  transform: translate(2px, -2px);
+}

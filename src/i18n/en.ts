@@ -11,6 +11,7 @@ export const en: TranslationSchema = {
     about: 'About',
     projects: 'Projects',
     experience: 'Experience',
+    contact: 'Contact',
     languageSelectorLabel: 'Language selector',
     menuToggleOpenAria: 'Open menu',
     menuToggleCloseAria: 'Close menu',
@@ -21,6 +22,7 @@ export const en: TranslationSchema = {
     role: 'Software Developer',
     intro: 'I turn ideas into simple, robust, and useful digital experiences.',
     viewProjects: 'View Projects',
+    contact: 'Get in touch',
     artworkAriaLabel: 'Decorative purple geometric artwork',
   },
   techStrip: {
@@ -143,6 +145,17 @@ export const en: TranslationSchema = {
         },
       },
     },
+  },
+  contact: {
+    title: 'Get in touch',
+    description: 'Feel free to reach out for new projects, collaborations, or software development opportunities.',
+    emailButton: 'Send an email',
+    linkedinButton: 'View my LinkedIn profile',
+    githubButton: 'Explore my GitHub projects',
+  },
+  footer: {
+    copyrightTemplate: '© {year} Abdulkadir Işık. All rights reserved.',
+    backToTop: 'Back to top',
   },
   common: {
     trLabel: 'Turkish',

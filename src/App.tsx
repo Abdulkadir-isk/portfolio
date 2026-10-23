@@ -7,6 +7,8 @@ import { TechStrip } from './sections/TechStrip/TechStrip';
 import { Projects } from './sections/Projects/Projects';
 import { About } from './sections/About/About';
 import { Experience } from './sections/Experience/Experience';
+import { Contact } from './sections/Contact/Contact';
+import { Footer } from './components/Footer/Footer';
 
 const PortfolioApp: React.FC = () => {
   const { t } = useLanguage();
@@ -23,7 +25,9 @@ const PortfolioApp: React.FC = () => {
         <Projects />
         <About />
         <Experience />
+        <Contact />
       </main>
+      <Footer />
     </>
   );
 };

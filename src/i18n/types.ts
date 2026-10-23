@@ -11,6 +11,7 @@ export interface TranslationSchema {
     about: string;
     projects: string;
     experience: string;
+    contact: string;
     languageSelectorLabel: string;
     menuToggleOpenAria: string;
     menuToggleCloseAria: string;
@@ -21,6 +22,7 @@ export interface TranslationSchema {
     role: string;
     intro: string;
     viewProjects: string;
+    contact: string;
     artworkAriaLabel: string;
   };
   techStrip: {
@@ -120,6 +122,17 @@ export interface TranslationSchema {
         };
       };
     };
+  };
+  contact: {
+    title: string;
+    description: string;
+    emailButton: string;
+    linkedinButton: string;
+    githubButton: string;
+  };
+  footer: {
+    copyrightTemplate: string;
+    backToTop: string;
   };
   common: {
     trLabel: string;

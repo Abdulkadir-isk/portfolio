@@ -3,9 +3,9 @@ import type { PortfolioIdentity } from '../types/portfolio';
 export const portfolioData: PortfolioIdentity = {
   name: 'Ad Soyad',
   initials: 'AS',
-  email: undefined,
-  githubUrl: undefined,
-  linkedinUrl: undefined,
+  email: 'abdulkadir232723@gmail.com',
+  githubUrl: 'https://github.com/Abdulkadir-isk',
+  linkedinUrl: 'https://www.linkedin.com/in/abdulkadir-ışık/',
   siteUrl: undefined,
   allProjectsUrl: undefined,
   technologies: ['Python', 'Java', 'React', 'SQL'],

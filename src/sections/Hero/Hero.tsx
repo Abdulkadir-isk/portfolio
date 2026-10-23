@@ -27,6 +27,9 @@ export const Hero: React.FC = () => {
               <span>{t.hero.viewProjects}</span>
               <span className={styles.ctaArrow} aria-hidden="true">↗</span>
             </a>
+            <a href="#contact" className={styles.secondaryCta}>
+              <span>{t.hero.contact}</span>
+            </a>
           </div>
         </div>
 
