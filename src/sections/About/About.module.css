@@ -1,19 +1,26 @@
 .about {
   position: relative;
-  padding: 64px 0 88px 0;
+  padding: 56px 0 72px 0;
+}
+
+@media (min-width: 768px) {
+  .about {
+    padding: 72px 0 88px 0;
+  }
 }
 
 @media (min-width: 1024px) {
   .about {
-    padding: 88px 0 112px 0;
+    padding: 96px 0 112px 0;
   }
 }
 
 .sectionTitle {
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.75rem, 3.8vw, 2.375rem);
   font-weight: 700;
   color: var(--heading);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
   margin-bottom: var(--space-8);
 }
 
@@ -41,7 +48,10 @@
   font-size: 1.0625rem;
   line-height: 1.75;
   color: var(--muted);
+  max-width: 65ch;
   margin-bottom: var(--space-4);
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .bioParagraph:last-of-type {
@@ -56,6 +66,13 @@
   padding: 24px;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
   margin-top: var(--space-2);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.researchCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(94, 234, 212, 0.4);
+  box-shadow: var(--card-shadow), 0 0 20px rgba(94, 234, 212, 0.08);
 }
 
 .researchHeader {
@@ -74,6 +91,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  letter-spacing: -0.01em;
 }
 
 .researchIcon {
@@ -97,9 +115,11 @@
 
 .researchText {
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--text);
   margin: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 /* Education Card */
@@ -109,6 +129,13 @@
   border-radius: var(--radius-card);
   padding: 24px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.educationCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-accent);
+  box-shadow: var(--card-shadow);
 }
 
 .educationHeader {
@@ -127,6 +154,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  letter-spacing: -0.01em;
 }
 
 .educationDates {
@@ -158,11 +186,18 @@
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  padding: 28px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   height: fit-content;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+}
+
+@media (min-width: 640px) {
+  .skillsPanel {
+    padding: 28px;
+  }
 }
 
 .skillCategory {
@@ -218,6 +253,11 @@
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.2;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tag:hover {
+  transform: translateY(-1px);
 }
 
 .coreTag {
@@ -226,14 +266,35 @@
   color: #E8F3F1;
 }
 
+.coreTag:hover {
+  border-color: var(--teal);
+}
+
 .learningTag {
   background-color: rgba(167, 139, 250, 0.08);
   border: 1px solid rgba(167, 139, 250, 0.25);
   color: #F4F2FA;
 }
 
+.learningTag:hover {
+  border-color: var(--accent);
+}
+
 .interestTag {
   background-color: var(--tag-bg);
   border: 1px solid var(--border);
   color: var(--muted);
+}
+
+.interestTag:hover {
+  border-color: var(--border-accent);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .researchCard:hover,
+  .educationCard:hover,
+  .tag:hover {
+    transform: none !important;
+  }
 }

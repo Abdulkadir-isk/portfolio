@@ -38,13 +38,18 @@ export interface TranslationSchema {
     viewProject: string;
     viewProjectDisabledTooltip: string;
     items: {
-      analytics: {
+      portfolio: {
         title: string;
         description: string;
+        technologies: string[];
+        viewButton: string;
+        statusBadge: string;
       };
-      tasks: {
+      tubitak: {
         title: string;
         description: string;
+        technologies: string[];
+        statusBadge: string;
       };
     };
   };

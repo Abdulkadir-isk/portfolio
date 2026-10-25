@@ -5,6 +5,12 @@
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: border-color var(--transition-fast);
+}
+
+.group:hover {
+  border-color: var(--border-accent);
 }
 
 .button {
@@ -18,7 +24,7 @@
   font-weight: 500;
   color: var(--muted);
   border-radius: var(--radius-full);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
   user-select: none;
 }
 
@@ -38,4 +44,10 @@
   outline: 2px solid var(--accent-light);
   outline-offset: 2px;
   z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
 }

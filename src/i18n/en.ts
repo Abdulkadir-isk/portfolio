@@ -2,8 +2,8 @@ import type { TranslationSchema } from './types';
 
 export const en: TranslationSchema = {
   meta: {
-    title: 'Ad Soyad | Software Developer',
-    description: 'Ad Soyad - Software Developer portfolio. I turn ideas into simple, robust, and useful digital experiences.',
+    title: 'Abdulkadir Işık | Software Developer Portfolio',
+    description: 'Personal software developer portfolio built with React, TypeScript, and modern web technologies.',
   },
   nav: {
     skipToContent: 'Skip to main content',
@@ -20,7 +20,7 @@ export const en: TranslationSchema = {
     availability: 'Open to new ideas',
     greetingTemplate: 'Hi, I’m {name}.',
     role: 'Software Developer',
-    intro: 'I turn ideas into simple, robust, and useful digital experiences.',
+    intro: 'I am a Computer Engineering student focused on React, TypeScript, and modern web technologies, continuing to grow through personal projects and research.',
     viewProjects: 'View Projects',
     contact: 'Get in touch',
     artworkAriaLabel: 'Decorative purple geometric artwork',
@@ -38,13 +38,18 @@ export const en: TranslationSchema = {
     viewProject: 'View',
     viewProjectDisabledTooltip: 'Project link not added yet',
     items: {
-      analytics: {
-        title: 'Analytics Dashboard',
-        description: 'A data visualization dashboard developed with React and D3.js.',
+      portfolio: {
+        title: 'Portfolio Website',
+        description: 'A personal software developer portfolio website built with React, TypeScript, and Vite, featuring bilingual TR/EN support.',
+        technologies: ['React', 'TypeScript', 'Vite', 'CSS'],
+        viewButton: 'View on GitHub',
+        statusBadge: 'In development',
       },
-      tasks: {
-        title: 'Task Management',
-        description: 'A task management API structured using Node.js and MongoDB.',
+      tubitak: {
+        title: 'TÜBİTAK 2209-A Project',
+        description: 'A university student research project approved under the TÜBİTAK 2209-A programme. Project work will begin soon.',
+        technologies: ['Research'],
+        statusBadge: 'Approved — Coming soon',
       },
     },
   },

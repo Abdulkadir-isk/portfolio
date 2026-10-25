@@ -6,13 +6,14 @@ interface ProjectCardProps {
   title: string;
   description: string;
   technologies: string[];
-  sampleBadgeText: string;
-  viewButtonText: string;
-  disabledTooltipText: string;
+  statusBadgeText?: string;
+  sampleBadgeText?: string;
+  viewButtonText?: string;
+  disabledTooltipText?: string;
   demoUrl?: string;
   repoUrl?: string;
-  isSample: boolean;
-  previewType: 'analytics' | 'tasks';
+  isSample?: boolean;
+  previewType: 'portfolio' | 'research';
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -20,9 +21,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   title,
   description,
   technologies,
+  statusBadgeText,
   sampleBadgeText,
   viewButtonText,
-  disabledTooltipText,
   demoUrl,
   repoUrl,
   isSample,
@@ -33,7 +34,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <article className={styles.card} aria-labelledby={`project-title-${id}`}>
       <div className={styles.previewContainer}>
-        {previewType === 'analytics' ? (
+        {previewType === 'portfolio' ? (
           <svg
             className={styles.previewSvg}
             viewBox="0 0 480 270"
@@ -43,76 +44,60 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             focusable="false"
           >
             {/* Background & Window Frame */}
-            <rect width="480" height="270" fill="#151320" />
-            <rect x="18" y="14" width="444" height="242" rx="10" fill="#1A1727" stroke="#2B263F" strokeWidth="1.2" />
+            <rect width="480" height="270" fill="#13111C" />
+            <rect x="18" y="14" width="444" height="242" rx="10" fill="#181524" stroke="#2D283E" strokeWidth="1.2" />
 
             {/* Window Header Bar */}
-            <line x1="18" y1="46" x2="462" y2="46" stroke="#2B263F" strokeWidth="1.2" />
+            <line x1="18" y1="46" x2="462" y2="46" stroke="#2D283E" strokeWidth="1.2" />
             <circle cx="34" cy="30" r="4" fill="#6B5C87" />
             <circle cx="48" cy="30" r="4" fill="#8B5CF6" />
             <circle cx="62" cy="30" r="4" fill="#5EEAD4" />
-            <rect x="84" y="24" width="80" height="12" rx="4" fill="#252136" />
-            <rect x="360" y="23" width="86" height="15" rx="7.5" fill="#7C3AED" fillOpacity="0.4" />
-            <rect x="372" y="27" width="62" height="7" rx="3.5" fill="#DDD6FE" fillOpacity="0.8" />
 
-            {/* Stat Cards */}
-            <rect x="32" y="58" width="126" height="42" rx="6" fill="#211C32" stroke="#332B46" strokeWidth="1" />
-            <rect x="42" y="67" width="50" height="6" rx="3" fill="#A6A3B5" fillOpacity="0.5" />
-            <rect x="42" y="79" width="70" height="12" rx="4" fill="#EDE9FE" fillOpacity="0.9" />
+            {/* File Tab */}
+            <rect x="84" y="21" width="112" height="18" rx="4" fill="#241E34" />
+            <rect x="94" y="27" width="56" height="6" rx="3" fill="#A78BFA" fillOpacity="0.85" />
+            <circle cx="186" cy="30" r="2.5" fill="#858195" />
 
-            <rect x="168" y="58" width="126" height="42" rx="6" fill="#211C32" stroke="#332B46" strokeWidth="1" />
-            <rect x="178" y="67" width="55" height="6" rx="3" fill="#A6A3B5" fillOpacity="0.5" />
-            <rect x="178" y="79" width="65" height="12" rx="4" fill="#5EEAD4" fillOpacity="0.9" />
+            {/* Header Right Status Chip */}
+            <rect x="350" y="23" width="96" height="15" rx="7.5" fill="#7C3AED" fillOpacity="0.3" />
+            <rect x="362" y="27" width="72" height="7" rx="3.5" fill="#DDD6FE" fillOpacity="0.85" />
 
-            <rect x="304" y="58" width="144" height="42" rx="6" fill="#211C32" stroke="#332B46" strokeWidth="1" />
-            <rect x="314" y="67" width="60" height="6" rx="3" fill="#A6A3B5" fillOpacity="0.5" />
-            <rect x="314" y="79" width="75" height="12" rx="4" fill="#A78BFA" fillOpacity="0.9" />
+            {/* Hero Mockup in Browser */}
+            {/* Avatar / Monogram Circle */}
+            <circle cx="64" cy="94" r="22" fill="#241E34" stroke="#7C3AED" strokeWidth="1.5" />
+            <text x="64" y="99" fill="#DDD6FE" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">AS</text>
 
-            {/* Chart Area */}
-            <rect x="32" y="112" width="416" height="130" rx="8" fill="#1C182B" stroke="#2B263F" strokeWidth="1" />
+            {/* Greeting / Headings */}
+            <rect x="100" y="80" width="140" height="11" rx="4" fill="#EDE9FE" fillOpacity="0.95" />
+            <rect x="100" y="98" width="180" height="8" rx="4" fill="#A78BFA" fillOpacity="0.8" />
+            <rect x="100" y="112" width="220" height="6" rx="3" fill="#A6A3B5" fillOpacity="0.5" />
 
-            {/* Chart Grid Lines */}
-            <line x1="48" y1="140" x2="432" y2="140" stroke="#2B263F" strokeDasharray="3 3" />
-            <line x1="48" y1="175" x2="432" y2="175" stroke="#2B263F" strokeDasharray="3 3" />
-            <line x1="48" y1="210" x2="432" y2="210" stroke="#2B263F" strokeDasharray="3 3" />
+            {/* Code / Architecture Window Area */}
+            <rect x="32" y="136" width="416" height="106" rx="8" fill="#13101E" stroke="#2A243B" strokeWidth="1" />
 
-            {/* Gradient definition for chart fill */}
-            <defs>
-              <linearGradient id="chartAreaGrad" x1="0" y1="130" x2="0" y2="225" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#A78BFA" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.0" />
-              </linearGradient>
-            </defs>
+            {/* Syntax lines preview */}
+            <rect x="48" y="152" width="60" height="7" rx="3" fill="#5EEAD4" fillOpacity="0.9" />
+            <rect x="114" y="152" width="90" height="7" rx="3" fill="#EDE9FE" fillOpacity="0.75" />
+            <rect x="210" y="152" width="40" height="7" rx="3" fill="#8B5CF6" fillOpacity="0.8" />
 
-            {/* Chart Wave Area Fill */}
-            <path
-              d="M48 215 C90 190, 130 220, 175 165 C220 110, 260 185, 305 150 C350 115, 390 160, 432 135 L432 225 L48 225 Z"
-              fill="url(#chartAreaGrad)"
-            />
+            <rect x="64" y="167" width="120" height="6" rx="3" fill="#A6A3B5" fillOpacity="0.55" />
+            <rect x="190" y="167" width="80" height="6" rx="3" fill="#5EEAD4" fillOpacity="0.7" />
 
-            {/* Primary Chart Line */}
-            <path
-              d="M48 215 C90 190, 130 220, 175 165 C220 110, 260 185, 305 150 C350 115, 390 160, 432 135"
-              stroke="#A78BFA"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
+            <rect x="64" y="181" width="140" height="6" rx="3" fill="#DDD6FE" fillOpacity="0.75" />
+            <rect x="210" y="181" width="60" height="6" rx="3" fill="#A78BFA" fillOpacity="0.6" />
 
-            {/* Secondary Comparison Line */}
-            <path
-              d="M48 190 C95 210, 140 180, 185 200 C230 220, 275 170, 320 190 C365 210, 400 170, 432 175"
-              stroke="#5EEAD4"
-              strokeWidth="1.8"
-              strokeDasharray="4 4"
-              strokeLinecap="round"
-              strokeOpacity="0.8"
-            />
+            {/* Tech badges strip preview inside mockup */}
+            <rect x="48" y="204" width="52" height="18" rx="4" fill="#1F1A2E" stroke="#3D3554" strokeWidth="1" />
+            <rect x="56" y="210" width="36" height="6" rx="3" fill="#5EEAD4" fillOpacity="0.85" />
 
-            {/* Data Point Glow Dots */}
-            <circle cx="175" cy="165" r="4" fill="#A78BFA" />
-            <circle cx="175" cy="165" r="7" stroke="#A78BFA" strokeWidth="1" strokeOpacity="0.5" />
-            <circle cx="305" cy="150" r="4" fill="#A78BFA" />
-            <circle cx="305" cy="150" r="7" stroke="#A78BFA" strokeWidth="1" strokeOpacity="0.5" />
+            <rect x="106" y="204" width="68" height="18" rx="4" fill="#1F1A2E" stroke="#3D3554" strokeWidth="1" />
+            <rect x="114" y="210" width="52" height="6" rx="3" fill="#A78BFA" fillOpacity="0.85" />
+
+            <rect x="180" y="204" width="44" height="18" rx="4" fill="#1F1A2E" stroke="#3D3554" strokeWidth="1" />
+            <rect x="188" y="210" width="28" height="6" rx="3" fill="#DDD6FE" fillOpacity="0.85" />
+
+            <rect x="230" y="204" width="40" height="18" rx="4" fill="#1F1A2E" stroke="#3D3554" strokeWidth="1" />
+            <rect x="238" y="210" width="24" height="6" rx="3" fill="#8AA5A1" fillOpacity="0.8" />
           </svg>
         ) : (
           <svg
@@ -124,71 +109,92 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             focusable="false"
           >
             {/* Background & Window Frame */}
-            <rect width="480" height="270" fill="#111C20" />
-            <rect x="18" y="14" width="444" height="242" rx="10" fill="#142327" stroke="#1D363C" strokeWidth="1.2" />
+            <rect width="480" height="270" fill="#0E1719" />
+            <rect x="18" y="14" width="444" height="242" rx="10" fill="#122023" stroke="#1D383E" strokeWidth="1.2" />
 
             {/* Window Header Bar */}
-            <line x1="18" y1="46" x2="462" y2="46" stroke="#1D363C" strokeWidth="1.2" />
+            <line x1="18" y1="46" x2="462" y2="46" stroke="#1D383E" strokeWidth="1.2" />
             <circle cx="34" cy="30" r="4" fill="#285058" />
             <circle cx="48" cy="30" r="4" fill="#2DD4BF" />
             <circle cx="62" cy="30" r="4" fill="#5EEAD4" />
-            <rect x="84" y="24" width="90" height="12" rx="4" fill="#1B3137" />
-            <rect x="360" y="23" width="86" height="15" rx="7.5" fill="#14B8A6" fillOpacity="0.35" />
-            <rect x="372" y="27" width="62" height="7" rx="3.5" fill="#5EEAD4" fillOpacity="0.9" />
 
-            {/* Kanban Columns */}
-            {/* Column 1: Todo */}
-            <rect x="32" y="58" width="128" height="184" rx="8" fill="#182A2F" stroke="#1F3A41" strokeWidth="1" />
-            <rect x="42" y="68" width="46" height="10" rx="3" fill="#8AA5A1" fillOpacity="0.8" />
-            <circle cx="146" cy="73" r="7" fill="#1F3A41" />
+            {/* Tab: Research Model */}
+            <rect x="84" y="21" width="130" height="18" rx="4" fill="#182E33" />
+            <rect x="94" y="27" width="80" height="6" rx="3" fill="#5EEAD4" fillOpacity="0.85" />
+            <circle cx="204" cy="30" r="2.5" fill="#8AA5A1" />
 
-            {/* Cards in Column 1 */}
-            <rect x="40" y="88" width="112" height="42" rx="6" fill="#1E353C" stroke="#25434C" strokeWidth="1" />
-            <rect x="48" y="96" width="70" height="6" rx="3" fill="#E8F3F1" fillOpacity="0.9" />
-            <rect x="48" y="106" width="92" height="5" rx="2.5" fill="#8AA5A1" fillOpacity="0.6" />
-            <rect x="48" y="117" width="32" height="6" rx="3" fill="#134E4A" />
+            {/* Header Right Status Chip */}
+            <rect x="340" y="23" width="106" height="15" rx="7.5" fill="#14B8A6" fillOpacity="0.3" />
+            <rect x="352" y="27" width="82" height="7" rx="3.5" fill="#5EEAD4" fillOpacity="0.85" />
 
-            <rect x="40" y="136" width="112" height="42" rx="6" fill="#1E353C" stroke="#25434C" strokeWidth="1" />
-            <rect x="48" y="144" width="60" height="6" rx="3" fill="#E8F3F1" fillOpacity="0.9" />
-            <rect x="48" y="154" width="80" height="5" rx="2.5" fill="#8AA5A1" fillOpacity="0.6" />
-            <rect x="48" y="165" width="40" height="6" rx="3" fill="#134E4A" />
+            {/* Neural Network / Research Graph Diagram */}
+            {/* Connecting Synaptic Pathways */}
+            <g stroke="#2DD4BF" strokeOpacity="0.35" strokeWidth="1.2">
+              {/* Input layer to Hidden Layer 1 */}
+              <line x1="88" y1="90" x2="190" y2="78" />
+              <line x1="88" y1="90" x2="190" y2="128" />
+              <line x1="88" y1="90" x2="190" y2="178" />
 
-            {/* Column 2: In Progress */}
-            <rect x="174" y="58" width="128" height="184" rx="8" fill="#182A2F" stroke="#1F3A41" strokeWidth="1" />
-            <rect x="184" y="68" width="62" height="10" rx="3" fill="#2DD4BF" fillOpacity="0.9" />
-            <circle cx="288" cy="73" r="7" fill="#1F3A41" />
+              <line x1="88" y1="140" x2="190" y2="78" />
+              <line x1="88" y1="140" x2="190" y2="128" />
+              <line x1="88" y1="140" x2="190" y2="178" />
 
-            {/* Active Card in Column 2 */}
-            <rect x="182" y="88" width="112" height="54" rx="6" fill="#223C44" stroke="#2DD4BF" strokeWidth="1.2" />
-            <rect x="190" y="96" width="80" height="7" rx="3.5" fill="#E8F3F1" />
-            <rect x="190" y="108" width="94" height="5" rx="2.5" fill="#8AA5A1" fillOpacity="0.7" />
-            <rect x="190" y="117" width="65" height="5" rx="2.5" fill="#8AA5A1" fillOpacity="0.7" />
-            <rect x="190" y="128" width="45" height="6" rx="3" fill="#14B8A6" fillOpacity="0.6" />
+              <line x1="88" y1="190" x2="190" y2="78" />
+              <line x1="88" y1="190" x2="190" y2="128" />
+              <line x1="88" y1="190" x2="190" y2="178" />
 
-            <rect x="182" y="148" width="112" height="42" rx="6" fill="#1E353C" stroke="#25434C" strokeWidth="1" />
-            <rect x="190" y="156" width="55" height="6" rx="3" fill="#E8F3F1" fillOpacity="0.9" />
-            <rect x="190" y="166" width="75" height="5" rx="2.5" fill="#8AA5A1" fillOpacity="0.6" />
+              {/* Hidden Layer 1 to Hidden Layer 2 */}
+              <line x1="190" y1="78" x2="292" y2="100" stroke="#A78BFA" strokeOpacity="0.4" />
+              <line x1="190" y1="78" x2="292" y2="156" stroke="#A78BFA" strokeOpacity="0.4" />
+              <line x1="190" y1="128" x2="292" y2="100" stroke="#A78BFA" strokeOpacity="0.4" />
+              <line x1="190" y1="128" x2="292" y2="156" stroke="#A78BFA" strokeOpacity="0.4" />
+              <line x1="190" y1="178" x2="292" y2="100" stroke="#A78BFA" strokeOpacity="0.4" />
+              <line x1="190" y1="178" x2="292" y2="156" stroke="#A78BFA" strokeOpacity="0.4" />
 
-            {/* Column 3: Done */}
-            <rect x="316" y="58" width="132" height="184" rx="8" fill="#182A2F" stroke="#1F3A41" strokeWidth="1" />
-            <rect x="326" y="68" width="40" height="10" rx="3" fill="#5EEAD4" fillOpacity="0.9" />
-            <circle cx="434" cy="73" r="7" fill="#1F3A41" />
+              {/* Hidden Layer 2 to Output Node */}
+              <line x1="292" y1="100" x2="394" y2="128" stroke="#5EEAD4" strokeOpacity="0.5" strokeWidth="1.6" />
+              <line x1="292" y1="156" x2="394" y2="128" stroke="#5EEAD4" strokeOpacity="0.5" strokeWidth="1.6" />
+            </g>
 
-            {/* Completed Card in Column 3 */}
-            <rect x="324" y="88" width="116" height="42" rx="6" fill="#1E353C" stroke="#25434C" strokeWidth="1" />
-            <rect x="332" y="96" width="65" height="6" rx="3" fill="#E8F3F1" fillOpacity="0.7" />
-            <rect x="332" y="106" width="85" height="5" rx="2.5" fill="#8AA5A1" fillOpacity="0.5" />
-            <rect x="332" y="117" width="38" height="6" rx="3" fill="#5EEAD4" fillOpacity="0.4" />
+            {/* Input Layer Nodes */}
+            <circle cx="88" cy="90" r="10" fill="#143236" stroke="#5EEAD4" strokeWidth="1.5" />
+            <circle cx="88" cy="90" r="4" fill="#5EEAD4" />
+            <circle cx="88" cy="140" r="10" fill="#143236" stroke="#5EEAD4" strokeWidth="1.5" />
+            <circle cx="88" cy="140" r="4" fill="#5EEAD4" />
+            <circle cx="88" cy="190" r="10" fill="#143236" stroke="#5EEAD4" strokeWidth="1.5" />
+            <circle cx="88" cy="190" r="4" fill="#5EEAD4" />
 
-            <rect x="324" y="136" width="116" height="42" rx="6" fill="#1E353C" stroke="#25434C" strokeWidth="1" />
-            <rect x="332" y="144" width="75" height="6" rx="3" fill="#E8F3F1" fillOpacity="0.7" />
-            <rect x="332" y="154" width="60" height="5" rx="2.5" fill="#8AA5A1" fillOpacity="0.5" />
+            {/* Hidden Layer 1 Nodes */}
+            <circle cx="190" cy="78" r="11" fill="#201C34" stroke="#A78BFA" strokeWidth="1.5" />
+            <circle cx="190" cy="78" r="4" fill="#DDD6FE" />
+            <circle cx="190" cy="128" r="11" fill="#201C34" stroke="#A78BFA" strokeWidth="1.5" />
+            <circle cx="190" cy="128" r="4" fill="#DDD6FE" />
+            <circle cx="190" cy="178" r="11" fill="#201C34" stroke="#A78BFA" strokeWidth="1.5" />
+            <circle cx="190" cy="178" r="4" fill="#DDD6FE" />
+
+            {/* Hidden Layer 2 Nodes */}
+            <circle cx="292" cy="100" r="11" fill="#1C263A" stroke="#38BDF8" strokeWidth="1.5" />
+            <circle cx="292" cy="100" r="4" fill="#7DD3FC" />
+            <circle cx="292" cy="156" r="11" fill="#1C263A" stroke="#38BDF8" strokeWidth="1.5" />
+            <circle cx="292" cy="156" r="4" fill="#7DD3FC" />
+
+            {/* Output Node (Glow) */}
+            <circle cx="394" cy="128" r="14" fill="#133838" stroke="#2DD4BF" strokeWidth="2" />
+            <circle cx="394" cy="128" r="6" fill="#5EEAD4" />
+
+            {/* Bottom Research Info Panel */}
+            <rect x="36" y="222" width="408" height="24" rx="6" fill="#14262A" stroke="#1D3E44" strokeWidth="1" />
+            <rect x="48" y="231" width="120" height="6" rx="3" fill="#8AA5A1" fillOpacity="0.85" />
+            <rect x="350" y="230" width="80" height="8" rx="4" fill="#14B8A6" fillOpacity="0.5" />
           </svg>
         )}
       </div>
 
       <div className={styles.body}>
         <div className={styles.metaRow}>
+          {activeLink && statusBadgeText && (
+            <span className={styles.statusBadge}>{statusBadgeText}</span>
+          )}
           {isSample && (
             <span className={styles.sampleBadge}>{sampleBadgeText}</span>
           )}
@@ -200,7 +206,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         <p className={styles.description}>{description}</p>
 
-        <ul className={styles.techList} aria-label={`${title} ${sampleBadgeText}`}>
+        <ul className={styles.techList} aria-label={`${title} technologies`}>
           {technologies.map((tech) => (
             <li key={tech} className={styles.techTag}>
               {tech}
@@ -215,21 +221,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               className={styles.actionBtn}
+              aria-label={`${title} - ${viewButtonText}`}
             >
               <span>{viewButtonText}</span>
               <span className={styles.actionArrow} aria-hidden="true">↗</span>
             </a>
           ) : (
-            <span
-              className={styles.actionBtnDisabled}
-              aria-disabled="true"
-              role="button"
-              tabIndex={-1}
-              title={disabledTooltipText}
-            >
-              <span>{viewButtonText}</span>
-              <span className={styles.actionArrow} aria-hidden="true">↗</span>
-            </span>
+            <div className={styles.statusNotice} role="status">
+              <span className={styles.statusDot} aria-hidden="true" />
+              <span className={styles.statusNoticeText}>{statusBadgeText}</span>
+            </div>
           )}
         </div>
       </div>

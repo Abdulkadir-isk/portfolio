@@ -40,9 +40,11 @@ export const Projects: React.FC = () => {
         </div>
 
         <div className={styles.grid}>
-          {portfolioData.projects.map((project, index) => {
-            const previewType = index === 0 ? 'analytics' : 'tasks';
-            const localizedItem = index === 0 ? t.projects.items.analytics : t.projects.items.tasks;
+          {portfolioData.projects.map((project) => {
+            const isPortfolio = project.id === 'portfolio-website';
+            const localizedItem = isPortfolio
+              ? t.projects.items.portfolio
+              : t.projects.items.tubitak;
 
             return (
               <ProjectCard
@@ -50,14 +52,15 @@ export const Projects: React.FC = () => {
                 id={project.id}
                 title={localizedItem.title}
                 description={localizedItem.description}
-                technologies={project.technologies}
+                technologies={localizedItem.technologies || project.technologies}
+                statusBadgeText={localizedItem.statusBadge}
                 sampleBadgeText={t.projects.sampleBadge}
-                viewButtonText={t.projects.viewProject}
+                viewButtonText={isPortfolio ? t.projects.items.portfolio.viewButton : t.projects.viewProject}
                 disabledTooltipText={t.projects.viewProjectDisabledTooltip}
                 demoUrl={project.demoUrl}
                 repoUrl={project.repoUrl}
                 isSample={project.isSample}
-                previewType={previewType}
+                previewType={isPortfolio ? 'portfolio' : 'research'}
               />
             );
           })}

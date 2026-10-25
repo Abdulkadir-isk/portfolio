@@ -2,8 +2,8 @@ import type { TranslationSchema } from './types';
 
 export const tr: TranslationSchema = {
   meta: {
-    title: 'Ad Soyad | Yazılım Geliştirici',
-    description: 'Ad Soyad - Yazılım Geliştirici portföyü. Fikirleri sade, güçlü ve kullanışlı dijital deneyimlere dönüştürüyorum.',
+    title: 'Abdulkadir Işık | Yazılım Geliştirici Portföyü',
+    description: 'React, TypeScript ve modern web teknolojileriyle geliştirilen kişisel yazılım geliştirici portföyü.',
   },
   nav: {
     skipToContent: 'Ana içeriğe atla',
@@ -20,7 +20,7 @@ export const tr: TranslationSchema = {
     availability: 'Yeni fikirlere açık',
     greetingTemplate: 'Merhaba, ben {name}.',
     role: 'Yazılım Geliştirici',
-    intro: 'Fikirleri sade, güçlü ve kullanışlı dijital deneyimlere dönüştürüyorum.',
+    intro: 'Bilgisayar mühendisliği öğrencisiyim. React, TypeScript ve modern web teknolojileri üzerine çalışıyor, kişisel projeler ve araştırma alanlarımda gelişmeye devam ediyorum.',
     viewProjects: 'Projelerimi incele',
     contact: 'İletişime geç',
     artworkAriaLabel: 'Dekoratif mor geometrik görsel',
@@ -38,13 +38,18 @@ export const tr: TranslationSchema = {
     viewProject: 'İncele',
     viewProjectDisabledTooltip: 'Proje bağlantısı henüz eklenmedi',
     items: {
-      analytics: {
-        title: 'Analitik Panel',
-        description: 'React ve D3.js ile geliştirdiğim veri görselleştirme dashboard\'u.',
+      portfolio: {
+        title: 'Portfolio Website',
+        description: 'React, TypeScript ve Vite ile geliştirilen, Türkçe/İngilizce destekli kişisel yazılım geliştirici portföy web sitesi.',
+        technologies: ['React', 'TypeScript', 'Vite', 'CSS'],
+        viewButton: 'GitHub’da incele',
+        statusBadge: 'Geliştirme aşamasında',
       },
-      tasks: {
-        title: 'Görev Yönetimi',
-        description: 'Node.js ve MongoDB kullanarak yapılandırdığım görev yönetim API\'si.',
+      tubitak: {
+        title: 'TÜBİTAK 2209-A Projesi',
+        description: 'TÜBİTAK 2209-A kapsamında onaylanan üniversite öğrencisi araştırma projesi. Proje çalışmaları yakında başlayacaktır.',
+        technologies: ['Araştırma'],
+        statusBadge: 'Onaylandı — Yakında',
       },
     },
   },
