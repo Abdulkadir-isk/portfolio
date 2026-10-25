@@ -1,9 +1,9 @@
 # Yazılım Geliştirici Portföyü — Proje İlerleme Raporu
 
-**Rapor sürümü:** 3.0  
-**Son güncelleme:** 23 Ekim 2026, 19:30  
-**Mevcut durum:** İterasyon 1, İterasyon 2, İterasyon 3 ve İterasyon 4 tamamlandı.  
-**Sonraki aşama:** İterasyon 5 — Bütünleşik kalite kontrolleri.  
+**Rapor sürümü:** 3.2  
+**Son güncelleme:** 25 Ekim 2026, 20:45  
+**Mevcut durum:** İterasyon 1, 2, 3, 4, 5A ve 5B tamamlandı.  
+**Sonraki aşama:** İterasyon 6 — Yayına alma ve teslim.  
 
 ## Proje Durumu Özeti
 
@@ -13,7 +13,8 @@
 | 2 | Tamamlandı | Hero iyileştirildi; TechStrip ve Projeler bölümü eklendi; navigasyon ve TR/EN destek güncellendi. |
 | 3 | Tamamlandı | Hakkımda, TÜBİTAK araştırma vurgusu, eğitim, teknoloji kategorileri ve gruplanmış deneyimler eklendi. |
 | 4 | Tamamlandı | İletişim bölümü, kopyalanabilir e-posta alanı, Footer bileşeni, Hero CTA bağlantıları, Header/MobileNav tam navigasyonu eklendi. |
-| 5 | Planlandı | Bütünleşik kalite kontrolleri. |
+| 5A | Tamamlandı | Gerçek proje içerikleri (Portfolio Website & TÜBİTAK 2209-A), Hero metni kişiselleştirmesi, SEO & meta optimizasyonları yapıldı. |
+| 5B | Tamamlandı | Tipografi hiyerarşisi, bölüm boşlukları ritmi, kart ve buton mikro etkileşimleri, prefers-reduced-motion ve responsive görsel denge sağlandı. |
 | 6 | Planlandı | Yayın ve teslim. |
 | 7 | Planlandı | Görsel iyileştirme, animasyonlar ve Hero mor SVG objesinin yeniden tasarımı. |
 | 8 | Planlandı | Kişisel AI chatbot / portföy asistanı. |
@@ -768,67 +769,169 @@ Doğrulanan maddeler:
 
 ---
 
-## 11. Sonraki Aşamalar
+## 11. Tamamlanan İterasyon 5A: Gerçek Projeler ve İçerik Dürüstlüğü
 
-### İterasyon 5 — Bütünleşik Kalite Kontrolleri
+### 11.1. İterasyon 5A Hedefi
+- Portföy projesini dürüst, gerçek ve doğrulanabilir içeriklerle güncellemek.
+- Örnek/sahte (placeholder) proje verilerini kaldırıp yerine iki gerçek projeyi konumlandırmak:
+  1. Geliştirilmekte olan kişisel portföy projesi (Portfolio Website).
+  2. Onaylanmış üniversite öğrencisi araştırma projesi (TÜBİTAK 2209-A).
+- Kart etkileşimlerini içerik gerçekliğine göre optimize etmek (tıklanamaz/ölü butonları kaldırıp uygun durum rozetleri ile değiştirmek).
+- Hero tanıtım metnini portföy sahibinin gerçek akademik ve teknik odağına göre kişiselleştirmek.
+- `index.html` ve çift dilli meta başlık/açıklama (SEO) katmanını güncellemek.
 
-- Tüm bölümlerin Türkçe ve İngilizce kontrol edilmesi.
-- Hedef ekran genişliklerinde taşma ve yerleşim kontrolleri.
-- Klavye ile gezinme ve odak davranışlarının kontrolü.
-- İlk iterasyondan kalan açık doğrulama maddelerinin tamamlanması.
-- Uygun araçlar mevcutsa erişilebilirlik ve performans ölçümleri.
-- Görsel dosyaların ve hareketli öğelerin değerlendirilmesi.
-- Seçilen tarayıcılarda uyumluluk kontrolü.
-- Son tip kontrolü, lint, test ve üretim derlemesi.
-- Bulunan hataların düzeltilmesi ve yeniden kontrol edilmesi.
-- Kalan sınırlamaların belgelenmesi.
+### 11.2. Gerçek Proje İçerikleri
+- Sahte analitik dashboard ve görev yönetim API verileri (`isSample: true`) veri katmanından ve çevirilerden tamamen temizlendi.
+- `src/data/portfolio.ts` ve i18n çeviri dosyalarında (`tr.ts`, `en.ts`) iki gerçek proje yapılandırıldı:
+  - `portfolio-website` (`isSample: false`)
+  - `tubitak-2209-a` (`isSample: false`)
 
-### İterasyon 6 — Yayına Alma ve Teslim
+### 11.3. Portfolio Website Projesi
+- **Başlık:** "Portfolio Website"
+- **Türkçe Açıklama:** "React, TypeScript ve Vite ile geliştirilen, Türkçe/İngilizce destekli kişisel yazılım geliştirici portföy web sitesi."
+- **İngilizce Açıklama:** "A personal software developer portfolio website built with React, TypeScript, and Vite, featuring bilingual TR/EN support."
+- **Teknolojiler:** `React`, `TypeScript`, `Vite`, `CSS`
+- **GitHub Bağlantısı:** `https://github.com/Abdulkadir-isk/portfolio`
+- **Buton Metni:** TR: "GitHub’da incele" / EN: "View on GitHub"
+- **Durum Rozeti:** TR: "Geliştirme aşamasında" / EN: "In development"
+- **Kart Önizleme Görseli:** Kod editörü ve portföy web arayüzünü temsil eden modern vektör SVG çizimi.
 
-- Yayın platformunun seçilmesi.
-- GitHub depo ve gönderim durumunun kontrol edilmesi.
-- Daha önce yapılmadıysa kullanıcı onayıyla GitHub bağlantısının kurulması.
-- Yayın platformuyla gerekli bağlantıların kurulması.
-- İlk canlı dağıtımın yapılması.
-- İstenirse özel alan adının bağlanması.
-- Canlı ortamda sayfa, dil, navigasyon, görsel ve bağlantı kontrolleri.
-- README ve proje durum belgesinin son hâle getirilmesi.
-- Son sürümün Git geçmişinde kayıt altına alınması.
-- Projenin nasıl çalıştırılacağı ve güncelleneceğinin belgelenmesi.
+### 11.4. TÜBİTAK 2209-A Projesi
+- **Başlık:** "TÜBİTAK 2209-A Projesi" (EN: "TÜBİTAK 2209-A Project")
+- **Türkçe Açıklama:** "TÜBİTAK 2209-A kapsamında onaylanan üniversite öğrencisi araştırma projesi. Proje çalışmaları yakında başlayacaktır."
+- **İngilizce Açıklama:** "A university student research project approved under the TÜBİTAK 2209-A programme. Project work will begin soon."
+- **Teknolojiler:** TR: `Araştırma` / EN: `Research`
+- **GitHub Bağlantısı:** Yok (`undefined`)
+- **Canlı Demo:** Yok (`undefined`)
+- **Buton:** Yok
+- **Durum Rozeti:** TR: "Onaylandı — Yakında" / EN: "Approved — Coming soon"
+- **Kart Önizleme Görseli:** Derin öğrenme ve yapay zekâ araştırma ağını temsil eden sinir ağı grafiği vektör SVG çizimi.
 
-### İterasyon 7 — Görsel İyileştirme ve Animasyonlar
+### 11.5. Proje Kartı Davranışı
+- Portfolio Website kartında GitHub reposuna yönlendiren "GitHub’da incele ↗" butonu aktifleştirildi (`target="_blank"`, `rel="noopener noreferrer"`, anlamlı `aria-label`).
+- TÜBİTAK 2209-A kartında soluk/devre dışı "İncele" butonu tamamen kaldırıldı. Tıklanamaz veya boş link bırakılmadı.
+- Butonun yerine kartın alt bölümünde onay durumunu ve yakında başlayacağını gösteren özel bir durum rozeti (`.statusNotice`) ve parlayan yeşil durum göstergesi (`.statusDot`) konumlandırıldı (`role="status"`).
+- Kartların üst metadata satırı (`.metaRow`) kart yüksekliklerinin ve başlıklarının masaüstü grid düzeninde kusursuz hizalanması için `min-height` ile korundu.
 
-- Hero’daki mor SVG dekoratif objenin kullanıcı tarafından sağlanacak referans görsellerle karşılaştırılarak yeniden tasarlanması.
-- SVG/CSS ile derinlik, ışık, renk geçişi ve görsel dengenin iyileştirilmesi.
-- Bölüm geçişleri, kart etkileşimleri ve buton mikro animasyonlarının değerlendirilmesi.
-- `prefers-reduced-motion` ve mobil performans korunarak animasyon eklenmesi.
-- Three.js/WebGL yalnızca ayrıca kararlaştırılırsa değerlendirilecektir.
+### 11.6. Hero Metni Güncellemesi
+- Hero tanıtım paragrafı portföy sahibinin gerçek arka planına göre güncellendi:
+  - **TR:** "Bilgisayar mühendisliği öğrencisiyim. React, TypeScript ve modern web teknolojileri üzerine çalışıyor, kişisel projeler ve araştırma alanlarımda gelişmeye devam ediyorum."
+  - **EN:** "I am a Computer Engineering student focused on React, TypeScript, and modern web technologies, continuing to grow through personal projects and research."
+- Mevcut i18n şeması ve bileşen mimarisi korundu.
 
-### İterasyon 8 — Kişisel AI Chatbot / Portföy Asistanı
+### 11.7. SEO Güncellemeleri
+- `index.html` meta etiketleri ve sayfa başlığı güncellendi:
+  - `<title>Abdulkadir Işık | Yazılım Geliştirici Portföyü</title>`
+  - `<meta name="description" content="React, TypeScript ve modern web teknolojileriyle geliştirilen kişisel yazılım geliştirici portföyü." />`
+- `LanguageProvider.tsx` ile dinamik başlık ve meta açıklama entegrasyonu doğrulandı:
+  - Türkçe seçimde: "Abdulkadir Işık | Yazılım Geliştirici Portföyü"
+  - İngilizce seçimde: "Abdulkadir Işık | Software Developer Portfolio" ve İngilizce meta açıklama.
 
-- Temel portföy, kalite kontrolleri ve yayın tamamlandıktan sonra ayrı iterasyon olarak planlanacaktır.
-- Chatbot, portföy sahibinin projeleri, teknolojileri, deneyimi ve iletişim bilgileri hakkında sorulara yanıt verecektir.
-- Yanıtlar yalnızca portföy sahibinin sağladığı içerikle sınırlandırılacaktır.
-- API anahtarının güvenliği, maliyet kontrolü, gizlilik ve yanlış bilgi üretmenin önlenmesi ayrıca değerlendirilecektir.
-- Bu iterasyon şu anki geliştirme kapsamına dahil değildir.
+### 11.8. Test ve Doğrulama Sonuçları
+- `npm run lint`: ESLint 0 hata ve 0 uyarı ile tamamlandı.
+- `npm run typecheck`: TypeScript tip kontrolü (`tsc --noEmit`) 0 hata ile tamamlandı.
+- `npm test`: Node.js test runner ile 4/4 test başarılı geçti.
+- `npm run build`: Vite ve `tsc -b` üretim derlemesi hatasız tamamlandı.
+- Geliştirme sunucusu: `http://localhost:3000/` ve `http://localhost:3001/` adreslerinde 200 OK yanıtı ile çalışıyor.
+
+### 11.9. Bilinen Sınırlamalar ve Sonraki Adımlar
+- **Kapsam Dışı Bırakılanlar:** İterasyon 5A içerik ve dürüstlük odaklı olup, genel görsel rafine etme ve responsive ince ayarları İterasyon 5B'de ele alınmıştır.
+- **Tamamlanan Devam Adımı:** İterasyon 5B başarıyla tamamlandı.
 
 ---
 
-## 11. Tahmini Kalan Çalışma Süresi
+## 12. Tamamlanan İterasyon 5B: Görsel Rafinasyon, Tipografi ve Mikro Etkileşimler
 
-Aşağıdaki süreler İterasyon 2’nin tamamlanması sonrasındaki planlama tahminleridir. Garanti edilen süreler veya ölçülmüş gerçekleşme süreleri değildir.
+### 12.1. İterasyon 5B Hedefi
+- İşlevsel ve içerik olarak tamamlanan portföyün görsel kalitesini ve estetik dengesini rafine etmek.
+- Bölüm başlıkları, kartlar ve paragraflar arasında tutarlı bir tipografik hiyerarşi oluşturmak.
+- Mobil ve masaüstü dikey boşluklarını (`padding` / `margin`) ritmik ve dengeli bir sisteme oturtmak.
+- Kartlara, butonlara ve bağlantılara abartısız, performans dostu hover ve `:focus-visible` mikro etkileşimleri eklemek (150–220ms geçişler).
+- `prefers-reduced-motion` erişilebilirlik desteği sağlamak ve 320px–1440px ekran genişliklerinde sıfır yatay taşma garantisi vermek.
+
+### 12.2. Tipografi ve Görsel Hiyerarşi
+- **Bölüm Başlıkları:** Tüm bölümlerde (`Projects`, `About`, `Experience`, `Contact`) başlık boyutları `clamp(1.75rem, 3.8vw, 2.375rem)` aralığına ve `letter-spacing: -0.03em` ile `line-height: 1.25` standartlarına bağlandı.
+- **Hero Hiyerarşisi:** Başlık `clamp(2rem, 5vw, 3.75rem)` (-0.03em), unvan `clamp(1.5rem, 3.6vw, 2.5rem)` (-0.02em) ve tanıtım metni `clamp(1rem, 1.8vw, 1.1875rem)` (line-height: 1.7) ile katmanlandırıldı.
+- **Okunabilirlik & Metin Genişliği:** Uzun paragraflar için ideal satır uzunluğu (`max-width: 65ch` ve `560px`) tanımlandı; Türkçe ve İngilizce tüm metinlerde kelime taşmasını önleyen `overflow-wrap: break-word` ve `word-break: normal` kuralları uygulandı.
+
+### 12.3. Bölüm Boşlukları
+- `tokens.css` içinde ritmik boşluk sistemi genişletildi (`--space-5: 20px`, `--space-10: 40px`, `--space-20: 80px`, `--space-28: 112px`, `--space-32: 128px`).
+- Bölüm dikey iç boşlukları kademelendirildi:
+  - Mobilde (320px–767px): `56px` üst / `72–80px` alt (kompakt ve akıcı).
+  - Tablette (768px–1023px): `72px` üst / `88–96px` alt.
+  - Masaüstünde (1024px+): `96px` üst / `112–120px` alt (ferah ve dengeli).
+- Bölüm başlığı ile içerik arasındaki mesafe `var(--space-8)` (32px) olarak standardize edildi.
+
+### 12.4. Proje Kartı İyileştirmeleri
+- **Kart Gövdesi & Hover:** Kart hover durumunda `transform: translateY(-4px)`, `border-color: var(--border-accent)` ve `box-shadow: var(--card-shadow), 0 0 24px rgba(167, 139, 250, 0.12)` ile yumuşak bir yükselme efekti kazandı (180ms ease).
+- **Portfolio Website Butonu:** "GitHub’da incele ↗" butonu hover durumunda yukarı hafif yükselme (`translateY(-2px)`), ışıltılı gölge ve ok ikonunda `translate(2px, -2px)` mikro etkileşimine kavuştu; klavye için `outline: 2px solid var(--accent)` eklendi.
+- **TÜBİTAK 2209-A Durum Rozeti:** "Onaylandı — Yakında" rozeti dengeli ve dikkat çekici bir tasarıma kavuşturuldu; yeşil nokta ışıltısı (`--teal-mid`) ve hover border vurgusuyla abartısız bir araştırma önizlemesi sağlandı.
+- **Teknoloji Etiketleri:** `.techTag` öğelerine hover durumunda kenarlık vurgusu ve hafif arka plan aydınlatması eklendi.
+
+### 12.5. Hero ve CTA İyileştirmeleri
+- Hero içeriği (`.content`) ve görseli (`.artContainer`) arasındaki grid aralığı mobilde `var(--space-8)`, masaüstünde `var(--space-16)` olarak optimize edildi.
+- Durum rozeti (`.badge`) üzerine hafif hover border geçişi eklendi.
+- Birincil CTA butonuna parlaklık ve derinlik artırıcı hover gölgesi eklendi; ikincil CTA butonuna `box-shadow` ve arka plan geçişi entegre edildi.
+- Dekoratif mor SVG objesi mobilde maksimum `220px` genişliğe sabitlenerek küçük ekranlarda içerik bloklarını sıkıştırması ve alta itmesi engellendi.
+
+### 12.6. Header ve Footer İyileştirmeleri
+- **Header:** Masaüstü navigasyon bağlantılarına hover durumunda arka plan vurgusu (`--surface-highlight`), marka logosuna renk ve mikro yükselme geçişi sağlandı.
+- **Mobil Menü:** Çekmece menü linklerinin dokunma yüksekliği `min-height: 48px` ve `padding: 12px 18px` ile mobil dokunmatik standartlarına tam uygun hâle getirildi.
+- **Footer:** "AS" monogramı, sosyal medya butonları (44px dokunma alanı) ve "Başa dön" bağlantısı için hover yükselmesi (`translateY(-2px)`), gölge ve yüksek kontrastlı odak çizgisi sağlandı.
+
+### 12.7. Mikro Etkileşimler ve Erişilebilirlik
+- Tüm hover/active/focus geçişleri `150–220ms` aralığında (`--transition-fast`, `--transition-base`) tutuldu.
+- Klavye ile gezinmede `:focus-visible` standartlaştırılarak yüksek görünürlüklü odak çerçeveleri (`outline: 2px solid var(--accent); outline-offset: 3px`) entegre edildi.
+- `Contact` bölümündeki kopyalanabilir e-posta adresi (`.contact-email-text`) secondary bilgi kutucuğu olarak biçimlendirildi ve hover etkileşimi kazandı.
+- Tüm stil sayfalarında `@media (prefers-reduced-motion: reduce)` kuralları tanımlanarak hareket kısıtı tercih eden kullanıcılar için animasyon ve dönüşümler devre dışı bırakıldı.
+
+### 12.8. Responsive Doğrulama
+- 320px, 375px, 768px, 1024px ve 1440px genişliklerinde test edildi; hiçbir kırılımda yatay taşma (horizontal scrollbar) oluşmadığı doğrulandı.
+- TR/EN dil değişiminde metin uzunluklarının (`word-break: normal; overflow-wrap: break-word`) kartları veya grid yapısını bozmadığı doğrulandı.
+
+### 12.9. Test ve Doğrulama Sonuçları
+- `npm run lint`: ESLint 0 hata ve 0 uyarı ile tamamlandı.
+- `npm run typecheck`: TypeScript tip kontrolü 0 hata ile tamamlandı.
+- `npm test`: Node.js test runner ile 4/4 birim test başarıyla geçti.
+- `npm run build`: Vite ve `tsc -b` üretim derlemesi hatasız üretildi (dist).
+- Geliştirme sunucusu: `http://localhost:3000/` adresinde 200 OK yanıtı ile çalışıyor.
+
+### 12.10. Bilinen Sınırlamalar ve Sonraki Adımlar
+- **Kapsam Dışı Bırakılanlar:** Harici animasyon kütüphaneleri (Framer Motion, GSAP vb.), WebGL / 3D kütüphaneleri ve backend API'leri kapsam dışıdır.
+- **Sonraki Adım:** **İterasyon 6 — Yayına Alma ve Teslim:**
+  - Yayın platformunun seçilmesi ve bağlantıların yapılması.
+  - Canlı dağıtım ve son teslim kontrolleri.
+
+---
+
+## 13. Sonraki Aşamalar
+
+### İterasyon 6 — Yayına Alma ve Teslim
+
+- Yayın platformunun seçilmesi (Vercel / Cloudflare Pages / GitHub Pages).
+- GitHub depo ve gönderim durumunun kontrol edilmesi.
+- İlk canlı dağıtımın yapılması ve canlı testlerin tamamlanması.
+- README belgesinin son hâle getirilmesi.
+
+### İterasyon 7 — Görsel İyileştirme ve Animasyonlar
+
+- Hero’daki mor SVG dekoratif objenin yeniden tasarımı.
+- SVG/CSS ile derinlik, ışık ve görsel dengenin iyileştirilmesi.
+- `prefers-reduced-motion` korunarak mikro etkileşimlerin zenginleştirilmesi.
+
+### İterasyon 8 — Kişisel AI Chatbot / Portföy Asistanı
+
+- Portföy asistanı entegrasyonu (projeler, biyografi, iletişim yanıtları).
+
+---
+
+## 14. Tahmini Kalan Çalışma Süresi
+
+Aşağıdaki süreler güncel planlama tahminleridir:
 
 | İterasyon | Tahmini aktif çalışma |
 |---|---:|
-| 3 — Hakkımda ve teknik profil | 3–6 saat |
-| 4 — İletişim, Footer ve navigasyon | 3–5 saat |
-| 5 — Kalite kontrolleri ve düzeltmeler | 5–9 saat |
-| 6 — Yayın ve teslim | 2–5 saat |
+| 6 — Yayın ve teslim | 2–4 saat |
 | 7 — Görsel iyileştirme ve animasyonlar | 4–8 saat |
 | 8 — Kişisel AI chatbot / portföy asistanı | 6–12 saat |
-| Toplam kalan | 23–45 saat |
-
-- Tahminler; uygulama, inceleme, test ve makul düzeltme turlarını kapsar.
-- İçerik hazırlığı, karar bekleme süreleri ve dış servis gecikmeleri takvimi uzatabilir.
-- Gerçekçi tamamlanma tahmini, her iterasyonun sonunda yeniden değerlendirilecektir.
-- Önceden harcanan süre ölçülmediği için projenin toplam gerçekleşmiş çalışma süresi henüz hesaplanmamıştır.
+| Toplam kalan | 12–24 saat |
