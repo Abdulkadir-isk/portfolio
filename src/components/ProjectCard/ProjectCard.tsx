@@ -65,7 +65,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             {/* Hero Mockup in Browser */}
             {/* Avatar / Monogram Circle */}
             <circle cx="64" cy="94" r="22" fill="#241E34" stroke="#7C3AED" strokeWidth="1.5" />
-            <text x="64" y="99" fill="#DDD6FE" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">AS</text>
+            <text x="64" y="99" fill="#DDD6FE" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">AI</text>
 
             {/* Greeting / Headings */}
             <rect x="100" y="80" width="140" height="11" rx="4" fill="#EDE9FE" fillOpacity="0.95" />

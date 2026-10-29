@@ -11,6 +11,10 @@ export const LanguageSwitcher: React.FC = () => {
       aria-label={t.nav.languageSelectorLabel}
       className={styles.group}
     >
+      <span
+        className={`${styles.sliderPill} ${locale === 'en' ? styles.sliderEn : ''}`}
+        aria-hidden="true"
+      />
       <button
         type="button"
         className={`${styles.button} ${locale === 'tr' ? styles.active : ''}`}

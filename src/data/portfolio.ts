@@ -1,8 +1,8 @@
 import type { PortfolioIdentity } from '../types/portfolio';
 
 export const portfolioData: PortfolioIdentity = {
-  name: 'Ad Soyad',
-  initials: 'AS',
+  name: 'Abdulkadir Işık',
+  initials: 'AI',
   email: 'abdulkadir232723@gmail.com',
   githubUrl: 'https://github.com/Abdulkadir-isk',
   linkedinUrl: 'https://www.linkedin.com/in/abdulkadir-ışık/',

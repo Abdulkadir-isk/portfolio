@@ -1,0 +1,265 @@
+.skillsSection {
+  padding-top: var(--section-padding-y-mobile);
+  padding-bottom: var(--section-padding-y-mobile);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .skillsSection {
+    padding-top: var(--section-padding-y-tablet);
+    padding-bottom: var(--section-padding-y-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .skillsSection {
+    padding-top: var(--section-padding-y-desktop);
+    padding-bottom: var(--section-padding-y-desktop);
+  }
+}
+
+.headerRow {
+  margin-bottom: var(--space-8);
+}
+
+.preTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.sectionTitle {
+  font-size: clamp(1.8rem, 3.8vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--heading);
+  margin-bottom: 8px;
+}
+
+.sectionSubtitle {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+/* Two-column Interactive Layout */
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .layoutGrid {
+    grid-template-columns: 360px 1fr;
+    gap: var(--space-8);
+  }
+}
+
+/* Technology Icon Grid (Left) */
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  box-shadow: var(--card-shadow);
+  align-content: start;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .techGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .techGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: var(--space-5);
+  }
+}
+
+.techBtn {
+  aspect-ratio: 1 / 1;
+  min-height: 82px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 6px;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+  color: var(--muted);
+  position: relative;
+}
+
+.techBtn:hover {
+  background-color: var(--surface-raised);
+  border-color: rgba(243, 245, 249, 0.25);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+.techBtn.activeTech {
+  background: linear-gradient(145deg, #242424 0%, #181818 100%);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(186, 45, 11, 0.28),
+              0 0 0 1px var(--accent);
+  transform: translateY(-2px);
+}
+
+.techIconSvg {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.techLabel {
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Detail Cards Panel (Right) */
+.detailPanel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.detailCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  gap: var(--space-4);
+  position: relative;
+  overflow: hidden;
+  animation: cardFade 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (min-width: 640px) {
+  .detailCard {
+    padding: var(--space-8);
+  }
+}
+
+.cardTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cardIndexNumber {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(243, 245, 249, 0.16);
+  font-family: monospace;
+}
+
+.badgeCategory {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background-color: rgba(186, 45, 11, 0.1);
+  border: 1px solid rgba(186, 45, 11, 0.28);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.cardTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.categoryIconBox {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cardMainTitle {
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: -0.02em;
+}
+
+.cardDescription {
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.tagsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.tagPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background-color: var(--tag-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+@keyframes cardFade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .techBtn,
+  .detailCard {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
