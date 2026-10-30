@@ -1,9 +1,9 @@
 # Yazılım Geliştirici Portföyü — Proje İlerleme Raporu
 
-**Rapor sürümü:** 3.2  
-**Son güncelleme:** 25 Ekim 2026, 20:45  
-**Mevcut durum:** İterasyon 1, 2, 3, 4, 5A ve 5B tamamlandı.  
-**Sonraki aşama:** İterasyon 6 — Yayına alma ve teslim.  
+**Rapor sürümü:** 4.0  
+**Son güncelleme:** 30 Ekim 2026  
+**Mevcut durum:** İterasyon 1, 2, 3, 4, 5A, 5B, 6, 7, 8, 9, 10 ve 10B tamamlandı.  
+**Sonraki aşama:** İterasyon 11 — Kalan arayüz eksikleri, içerik tamamlama ve yayına hazırlık.
 
 ## Proje Durumu Özeti
 
@@ -13,11 +13,15 @@
 | 2 | Tamamlandı | Hero iyileştirildi; TechStrip ve Projeler bölümü eklendi; navigasyon ve TR/EN destek güncellendi. |
 | 3 | Tamamlandı | Hakkımda, TÜBİTAK araştırma vurgusu, eğitim, teknoloji kategorileri ve gruplanmış deneyimler eklendi. |
 | 4 | Tamamlandı | İletişim bölümü, kopyalanabilir e-posta alanı, Footer bileşeni, Hero CTA bağlantıları, Header/MobileNav tam navigasyonu eklendi. |
-| 5A | Tamamlandı | Gerçek proje içerikleri (Portfolio Website & TÜBİTAK 2209-A), Hero metni kişiselleştirmesi, SEO & meta optimizasyonları yapıldı. |
-| 5B | Tamamlandı | Tipografi hiyerarşisi, bölüm boşlukları ritmi, kart ve buton mikro etkileşimleri, prefers-reduced-motion ve responsive görsel denge sağlandı. |
-| 6 | Planlandı | Yayın ve teslim. |
-| 7 | Planlandı | Görsel iyileştirme, animasyonlar ve Hero mor SVG objesinin yeniden tasarımı. |
-| 8 | Planlandı | Kişisel AI chatbot / portföy asistanı. |
+| 5A | Tamamlandı | Gerçek proje içerikleri, Hero metni kişiselleştirmesi, SEO ve meta optimizasyonları yapıldı. |
+| 5B | Tamamlandı | Tipografi hiyerarşisi, bölüm boşlukları, kart/buton mikro etkileşimleri, responsive denge ve erişilebilirlik iyileştirmeleri yapıldı. |
+| 6 | Tamamlandı | Karbon–Kırmızı temel görünüm değerlendirildi; referans tabanlı renk ve yüzey denemeleri yapıldı. |
+| 7 | Tamamlandı | Karbon–Kırmızı temel görünüm uygulandı; kömür zemin, grafit kartlar ve kiremit kırmızısı vurgu sistemi kuruldu. |
+| 8 | Tamamlandı | AI. kişisel kimliği, açılış animasyonu, proje vitrini, etkileşimli yetenekler paneli ve üç sekmeli eğitim/sertifika/aktiviteler bölümü eklendi. |
+| 9 | Tamamlandı | Sabit üst menü, kayan aktif bölüm göstergesi, proje geçiş efektleri, ScrollReveal, isim güncellemesi, renkli teknoloji logoları, yerleşim dengesi, kompakt iletişim bölümü ve yuvarlak profil fotoğrafı uygulandı. |
+| 10 | Tamamlandı | Referans esaslı menü switch davranışı düzeltildi; yerleşim, bölüm ritmi ve görsel hiyerarşi iyileştirildi. |
+| 10B | Tamamlandı | Ayrı Hakkımda bölümü kaldırıldı; birleşik Tanıtım/Overview bölümü oluşturuldu ve sade açılış/landing bölümü eklendi. |
+| 11 | Planlandı | Kalan arayüz eksikleri, gerçek iletişim bilgileri, içerik tamamlama, kalite kontrolleri ve yayına hazırlık. |
 
 ---
 
@@ -26,6 +30,7 @@
 ### 1.1. Proje Tanımı
 
 - **Proje adı:** Yazılım Geliştirici Portföyü
+- **Proje sahibi:** Abdulkadir Işık
 - **Proje amacı:** Türkçe ve İngilizce kullanılabilen, modern, duyarlı ve erişilebilir bir kişisel yazılım geliştirici portföyü oluşturmak.
 - **Hedef kullanıcı:** Portföy sahibi olan yazılım geliştiricisi.
 - **Hedef diller:** Türkçe ve İngilizce.
@@ -49,14 +54,6 @@ Proje referansları aşağıdaki klasörde tutulur:
 C:\Users\Abdulkadir\Developer\projects\portfolio\references
 ```
 
-Bu klasörde aşağıdaki kaynaklar bulunur:
-
-- `FIRST_ITERATION.pdf`
-- `MASTER_PROMPT.pdf`
-- `portfoy_proje_raporu_ve_kodlama_promptu.pdf`
-- `PROJECT_STATUS.pdf`
-- `generated-image.jpg`
-
 `references/` klasörü proje dokümantasyonu ve tasarım referansları için kullanılır. Bu klasör `.gitignore` dosyasına eklenmiştir; Git tarafından takip edilmez, ancak diskte korunur.
 
 ### 1.4. Teknoloji ve Mimari Kararları
@@ -72,19 +69,19 @@ Bu klasörde aşağıdaki kaynaklar bulunur:
 | Veri yönetimi | Tipli TypeScript veri dosyaları |
 | Test altyapısı | Vitest |
 | Sürüm kontrolü | Git |
-| Uzak depo | Henüz bağlanmadı |
+| Uzak depo | GitHub |
 | Yayın | Henüz yapılmadı |
 
-### 1.5. Tasarım Yönelimi
+### 1.5. Güncel Tasarım Yönelimi
 
-- Koyu zeminli arayüz.
-- Lavanta ve mor tonlarında vurgu renkleri.
-- Turkuaz renkte durum ve aksiyon vurguları.
-- Sade, modern ve okunabilir tipografi.
+- Karbon–Kırmızı tema: `#0D0D0D` zemin, `#1A1A1A` kart yüzeyleri, `#F3F5F9` ana metin, `#B8BDD0` ikincil metin ve `#BA2D0B` ana aksiyon vurgusu.
+- Nötr koyu zemin üzerine sınırlı ve kontrollü kırmızı vurgu.
+- Grafit kart yüzeyleri, ince kenarlıklar ve hafif derinlik.
+- Aşırı parlama, neon çerçeve, hareketli arka plan veya yoğun gradyan kullanılmaması.
+- `prefers-reduced-motion` tercihine saygı gösteren kısa ve kontrollü mikro etkileşimler.
 - Masaüstünde çok sütunlu, mobilde tek sütunlu duyarlı düzen.
-- Aşırı görsel karmaşıklık yerine sade ve kontrollü görsel öğeler.
-- Hero bölümünde SVG ve CSS tabanlı mor dekoratif obje.
 - Harici 3D motoru veya WebGL kullanılmaması.
+- Kişisel kimlik olarak “Abdulkadir Işık” ismi ve “AI.” monogramı.
 
 ### 1.6. Çalışma Yöntemi
 
@@ -112,20 +109,14 @@ Aşağıdaki ilkeler benimsenmiştir:
 
 | Konu | Durum |
 |---|---|
-| İterasyon 1 | Tamamlandı |
-| İterasyon 2 | Tamamlandı |
-| İterasyon 3 | Planlandı; uygulanmadı |
-| İterasyon 4 | Tamamlandı |
-| İterasyon 5 | Planlandı; uygulanmadı |
-| İterasyon 6 | Planlandı; uygulanmadı |
-| İterasyon 7 | Planlandı; uygulanmadı |
-| İterasyon 8 | Planlandı; uygulanmadı |
-| Yerel Git deposu | Kuruldu |
-| İlk commit | Yapıldı |
-| İterasyon 2 commit’i | Yapıldı |
-| GitHub bağlantısı | Yapılmadı |
-| GitHub’a gönderim | Yapılmadı |
+| Aktif dal | `main` |
+| Güncel kod commit’i | `20e9cd8` |
+| İterasyon 1–10B | Tamamlandı |
+| GitHub bağlantısı | Kuruldu |
+| GitHub’a gönderim | Henüz yapılmadı |
 | Canlı yayın | Yapılmadı |
+| AI asistanı | Planlandı; henüz uygulanmadı |
+| `design/green-orange` dalı | `main`’e merge edildi; henüz silinmedi |
 
 ---
 
@@ -138,800 +129,401 @@ Aşağıdaki ilkeler benimsenmiştir:
 | İterasyon adı | Temel Altyapı, Dil Desteği ve İlk Ekran |
 | Durum | Tamamlandı |
 | Kapsam | Proje kurulumu, tasarım temeli, TR/EN dil desteği, Header, mobil menü, Hero bölümü |
-| Kapsam dışı | Projeler, Hakkımda, Deneyim, Teknoloji şeridi, İletişim, Footer, yayın |
 | Sonuç | Temel portföy altyapısı ve Hero ekranı çalışır durumda |
 
-### 2.2. İterasyon Hedefi
-
-İterasyon 1’in amacı, projenin teknik temelini kurmak, Türkçe/İngilizce dil desteğini sağlamak ve kullanıcının ilk gördüğü Hero bölümünü oluşturmaktı.
-
-Bu iterasyonda yalnızca aşağıdaki bileşenlerin geliştirilmesi hedeflendi:
-
-- Proje altyapısı.
-- Tasarım sistemi.
-- Tipli veri yapısı.
-- Türkçe ve İngilizce dil desteği.
-- Header.
-- Dil seçici.
-- Mobil navigasyon.
-- Hero bölümü.
-
-Projeler, Hakkımda, Deneyim, İletişim, Footer ve yayın süreçleri bu iterasyona dahil edilmedi.
-
-### 2.3. Proje Altyapısı
+### 2.2. Yapılan İşler
 
 - React, TypeScript ve Vite tabanlı uygulama oluşturuldu.
-- Bileşen stilleri CSS Modules ile yönetilecek şekilde yapılandırıldı.
-- Proje yapılandırmasında aşağıdaki sürümler raporlandı:
-  - React: `18.3.1`
-  - TypeScript: `5.6.2`
-  - Vite: `5.4.8`
-- ESLint yapılandırması oluşturuldu.
-- Aşağıdaki npm komutları tanımlandı:
-  - `dev`: Geliştirme sunucusunu başlatır.
-  - `build`: Üretim derlemesi oluşturur.
-  - `preview`: Üretim derlemesini yerel olarak önizler.
-  - `lint`: Kod kalitesi kontrolü yapar.
-  - `typecheck`: TypeScript tip kontrolü yapar.
-  - `test`: Testleri çalıştırır.
-- Uygulama kaynakları aşağıdaki mantıkla ayrıştırıldı:
-  - Bileşenler.
-  - Bölümler.
-  - Veri.
-  - Tipler.
-  - Çeviriler.
-  - Stiller.
+- CSS Modules ile bileşen bazlı stil yapısı kuruldu.
+- Merkezi tasarım değişkenleri `tokens.css` dosyasında tanımlandı.
+- Context tabanlı hafif TR/EN dil yönetimi kuruldu.
+- Header, dil seçici, mobil menü ve Hero bölümü oluşturuldu.
+- `prefers-reduced-motion` desteği eklendi.
+- İlk commit `3761c4e` olarak `main` dalında oluşturuldu.
 
-### 2.4. Tasarım Sistemi
+### 2.3. Kontrol Sonuçları
 
-- `tokens.css` dosyasında merkezi tasarım değişkenleri tanımlandı.
-- Koyu arka plan, yüzey renkleri, lavanta vurgu ve turkuaz yardımcı renk tanımlandı.
-- Boşluk, köşe yuvarlama, gölge ve benzeri temel görsel değerler merkezi olarak yönetildi.
-- `globals.css` dosyasında genel sayfa stilleri oluşturuldu.
-- Klavye odak görünümü için stil desteği eklendi.
-- Klavye kullanıcılarının içeriğe atlamasını sağlayan atlama bağlantısı eklendi.
-- Kullanıcının işletim sistemi düzeyinde azaltılmış hareket tercihine saygı gösterilmesi için destek eklendiği raporlandı.
-
-### 2.5. Tipli Veri Yapısı
-
-- Portföy verileri için TypeScript tipleri oluşturuldu.
-- Kimlik verileri ile arayüz metinleri ayrı tutuldu.
-- İsim için `Ad Soyad` yer tutucusu kullanıldı.
-- Monogram için `AS` yer tutucusu kullanıldı.
-- Sağlanmamış sosyal bağlantılar eklenmedi.
-- Deneyim listesi boş bırakıldı.
-- Gerçek olmayan iş deneyimi, istatistik veya başarı iddiası eklenmedi.
-- Veri yapısı, sonraki iterasyonlarda gerçek bilgilerin kolayca eklenmesine uygun hâle getirildi.
-
-### 2.6. Türkçe / İngilizce Dil Altyapısı
-
-- Harici bir i18n kütüphanesi eklenmeden hafif bir dil yönetimi yapısı kuruldu.
-- Türkçe ve İngilizce metinler ayrı çeviri dosyalarında tutuldu.
-- Çeviri anahtarları için ortak TypeScript şeması oluşturuldu.
-- Dil durumunu yönetmek için Context, Provider ve özel hook yapısı kullanıldı.
-- Kullanıcının dil tercihi `portfolio.locale` anahtarıyla saklandı.
-- Dil değişiminde aşağıdaki alanların güncellenmesi için kod eklendi:
-  - Görünür arayüz metinleri.
-  - `html lang` özniteliği.
-  - Sayfa başlığı.
-  - Meta açıklama.
-- Kullanıcı adı, çeviri dosyalarında tekrarlanmak yerine kimlik verisinden alındı.
-- Böylece isim değiştiğinde yalnızca kimlik verisinin güncellenmesi yeterli olacak.
-
-### 2.7. Header Bileşeni
-
-- `AS` monogramlı Header oluşturuldu.
-- Mevcut olan `#home` hedefi için “Ana sayfa” / “Home” bağlantısı eklendi.
-- Henüz oluşturulmamış bölümlere bağlantı eklenmedi.
-- Bu karar, kırık veya işlevsiz sayfa içi bağlantıların oluşmasını önlemek için alındı.
-- Header, masaüstü görünümünde sabit navigasyon alanı olarak çalışacak şekilde tasarlandı.
-
-### 2.8. Dil Seçici
-
-- TR / EN dil seçici oluşturuldu.
-- Seçili dili gösteren görsel durum tasarlandı.
-- Dil düğmelerine erişilebilirlik öznitelikleri eklendiği raporlandı.
-- Kullanıcı, tarayıcıda EN seçeneğine geçtiğinde mevcut arayüz metinlerinin İngilizceye döndüğünü doğruladı.
-- Sayfa yenilendiğinde İngilizce tercihinin korunduğu kullanıcı tarafından doğrulandı.
-
-### 2.9. Mobil Navigasyon
-
-- Dar ekranlar için açılır mobil menü oluşturuldu.
-- Menü açma/kapama düğmesinin durumu yönetildi.
-- Mobil menü, masaüstü navigasyonunun dar ekranlardaki karşılığı olarak tasarlandı.
-- Escape tuşu ile menünün kapanması uygulandı.
-- Kapalı menü bağlantılarının klavye odak sırasından çıkarılması için kod eklendiği raporlandı.
-- Escape ile menü kapandıktan sonra odağın menü düğmesine dönmesi için kod eklendiği raporlandı.
-- Ekran genişliği masaüstü eşiğini geçtiğinde mobil menünün kapanması için davranış uygulandı.
-- Kullanıcı, mobil menünün düğmeyle açıldığını, düğmeyle kapandığını ve Escape ile kapandığını doğruladı.
-
-### 2.10. Hero Bölümü
-
-- Karşılama başlığı eklendi.
-- Yazılım geliştirici unvanı eklendi.
-- Kısa açıklama metni eklendi.
-- Turkuaz noktalı durum rozeti oluşturuldu.
-- Masaüstünde metin ve görselin yan yana göründüğü düzen kuruldu.
-- Mobil görünümde düzenin tek sütuna geçmesi sağlandı.
-- Sağ tarafta SVG ve CSS tabanlı mor dekoratif obje oluşturuldu.
-- Harici 3D motoru veya WebGL kullanılmadı.
-- Görselin referanstaki cam düğümün birebir kopyası olmadığı raporlandı.
-- Henüz Projeler ve İletişim bölümleri bulunmadığı için proje ve iletişim CTA butonları eklenmedi.
-- Bu butonlar, ilgili bölümler oluşturulduktan sonra eklendi veya eklenecek.
-
-### 2.11. Dokümantasyon
-
-- Kurulum ve çalıştırma yönergeleri için `README.md` oluşturuldu.
-- Aşama, doğrulama ve bilinen sınırlamaların takibi için `PROJECT_STATUS.md` oluşturuldu.
-- Tamamlanan işler, ertelenen işler ve doğrulama sınırları belgelendi.
-- Proje konumu, kalıcı klasöre taşındıktan sonra belgelerde güncellendi.
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- TR/EN dil geçişi, mobil menü davranışı ve temel responsive görünüm kullanıcı tarafından doğrulandı.
 
 ---
 
-## 3. İterasyon 1 Sırasında Yapılan Proje Konumu Düzeltmesi
+## 3. Tamamlanan İterasyon 2
 
-### 3.1. Tespit Edilen Sorun
-
-Uygulamanın başlangıçta kalıcı proje klasörü yerine aşağıdaki geçici dizinde oluşturulduğu tespit edildi:
-
-```text
-C:\Users\Abdulkadir\.gemini\antigravity\scratch\developer-portfolio
-```
-
-Kullanılması istenen kalıcı proje konumu ise aşağıdaki dizindi:
-
-```text
-C:\Users\Abdulkadir\Developer\projects\portfolio
-```
-
-### 3.2. Aktarım Öncesi Kontrol
-
-- Kaynak klasörün içeriği kontrol ettirildi.
-- Hedef klasörün içeriği kontrol ettirildi.
-- Hedef klasörde yalnızca `references/` klasörünün bulunduğu raporlandı.
-- Dosya çakışması bulunmadığı bildirildi.
-- Aktarımın güvenli olması için önce kontrol, sonra kopyalama sırası izlendi.
-
-### 3.3. Yapılan Aktarım
-
-- Kaynak projeye ait önizleme sunucusu durduruldu.
-- Kaynak kodlar, yapılandırma dosyaları, testler ve belgeler hedef klasöre kopyalandı.
-- `package-lock.json` korunarak aktarıldı.
-- Aşağıdaki üretilmiş klasör ve dosyalar kopyalanmadı:
-  - `node_modules/`
-  - `dist/`
-  - `*.tsbuildinfo`
-- Kaynak klasör silinmedi; yedek amaçlı korundu.
-- Hedefteki `references/` klasörüne dokunulmadı.
-- `README.md` ve `PROJECT_STATUS.md` içindeki proje konumu bilgileri güncellendi.
-
-### 3.4. Yeni Konumda Yapılan Kontroller
-
-Antigravity raporuna göre aşağıdaki işlemler kalıcı proje klasöründe başarılı şekilde tamamlandı:
-
-```bash
-npm ci
-npm run typecheck
-npm run lint
-npm test
-npm run build
-```
-
-Ek olarak:
-
-- Dört otomatik testin başarılı olduğu bildirildi.
-- Testlerin kimlik verileri, Türkçe ve İngilizce çeviriler ile çeviri şeması anahtarlarının eşitliğine yönelik olduğu belirtildi.
-- Önizleme sunucusunun kalıcı proje klasöründen çalıştığı raporlandı.
-- Sunucudan HTTP yanıtı alınması, tam tarayıcı doğrulamasından ayrı değerlendirildi.
-- Tam tarayıcı doğrulaması, kullanıcı kontrolleri ve sonraki kalite kontrolleriyle tamamlandı.
-
----
-
-## 4. Antigravity Proje ve Sohbet Bağlamının Düzenlenmesi
-
-### 4.1. Sorunun Tespiti
-
-- `portfolio` klasörü Antigravity’nin Projects bölümüne eklendi.
-- Ancak önceki sohbetin proje bağlamının dışında kaldığı tespit edildi.
-- Eski sohbeti zorla projeye bağlamak yerine, proje içinde yeni bir sohbet açılmasına karar verildi.
-
-### 4.2. Yeni Sohbete Verilen Talimat
-
-Yeni sohbet açıldığında aşağıdaki bilgiler verildi:
-
-- Mevcut çalışmanın özeti.
-- Projenin kalıcı klasör konumu.
-- İlk iterasyonun tamamlandığı bilgisi.
-- Sıfırdan kurulum veya yeniden geliştirme yapılmaması gerektiği.
-- Mevcut kodun ve belgelerin incelenmesi gerektiği.
-
-### 4.3. Yeni Sohbete Verilen İnceleme Talimatı
-
-Yeni sohbetten aşağıdaki dosya ve klasörleri incelemesi istendi:
-
-- Gerçek proje kökü.
-- `src/`
-- `public/`
-- `references/`
-- `package.json`
-- `README.md`
-- `PROJECT_STATUS.md`
-
-### 4.4. Sonuç
-
-- Yeni sohbet, çalışma alanını kalıcı proje klasörü olarak bildirdi.
-- Mevcut dosyaların bulunduğunu raporladı.
-- İlk iterasyon kapsamını anladığını bildirdi.
-- Böylece sonraki iterasyonların doğru proje bağlamında yürütülmesi sağlandı.
-
----
-
-## 5. İterasyon 1 — Tarayıcı Doğrulaması
-
-### 5.1. Araç Sınırlaması
-
-- Antigravity, mevcut ortamında tarayıcı otomasyonu ve tarayıcı içi ekran görüntüsü aracı bulunmadığını bildirdi.
-- Yeni araç veya paket kurulmadı.
-- İşletim sistemi düzeyinde ekran yakalama yapılmadı.
-- Yapılmayan tarayıcı kontrolleri başarılı olarak raporlanmadı.
-- Geliştirme sunucusunun `http://localhost:3000/` adresinde çalıştığı raporlandı.
-
-### 5.2. Kullanıcı Tarafından Doğrulananlar
-
-Aşağıdaki kontroller kullanıcı tarafından bilgisayar tarayıcısında yapıldı:
-
-- Sayfa bilgisayar tarayıcısında açıldı.
-- EN seçildiğinde mevcut arayüz metinleri İngilizceye geçti.
-- Sayfa yenilendiğinde İngilizce tercih korundu.
-- Bilgisayar tarayıcısındaki mobil görünümde belirgin bozulma gözlemlenmedi.
-- Mobil menü düğmeyle açıldı.
-- Mobil menü düğmeyle kapandı.
-- Escape tuşu mobil menüyü kapattı.
-
-### 5.3. Sonraki Kalite Kontrol Aşamasına Bırakılan Kontroller
-
-Aşağıdaki maddeler İterasyon 1’de tam olarak doğrulanmadı ve İterasyon 5’te incelenecektir:
-
-- Tarayıcı konsolunda hata bulunmaması.
-- `html lang`, sayfa başlığı ve meta açıklamanın çalışma zamanında doğru güncellenmesi.
-- ARIA durumlarının doğruluğu.
-- Kapalı mobil menü bağlantılarının Tab odak sırasına girmemesi.
-- Escape sonrasında odağın menü düğmesine dönmesi.
-- Mobil menü açıkken masaüstü genişliğine geçiş davranışı.
-- Tüm hedef ekran genişliklerinde Türkçe ve İngilizce görünümlerin kontrolü.
-- Lighthouse denetimi.
-- Kapsamlı erişilebilirlik denetimi.
-- Farklı tarayıcılarda uyumluluk kontrolü.
-
-### 5.4. Doğrulama Sınırları
-
-- Mobil kontrol fiziksel telefonla değil, bilgisayar tarayıcısının mobil görünümünde yapıldı.
-- Tüm ekran genişlikleri, tüm dil kombinasyonları ve tüm etkileşim senaryoları kontrol edilmedi.
-- Sonuçlar `PROJECT_STATUS.md` dosyasına kullanıcı tarafından yapılan kontroller olarak kaydedildi.
-- Bu sınırlar, İterasyon 1’in başarısız olduğu anlamına gelmez; ancak tam kalite doğrulamasının İterasyon 5’e bırakıldığını gösterir.
-
----
-
-## 6. İterasyon 1 — Git Hazırlığı ve İlk Commit
-
-### 6.1. Git Hazırlığı
-
-- Git’in kullanılabilir olduğu kontrol edildi.
-- Proje klasöründe veya üst dizinlerinde mevcut bir Git deposu bulunmadığı tespit edildi.
-- Git yazar adı ve e-posta ayarlarının tanımlı olduğu doğrulandı.
-- Mevcut Git kullanıcı ayarları değiştirilmedi.
-- Git, commit, dal, stage ve GitHub kavramları üzerinden açıklandı.
-- İşlemlerin anlamı öğrenildikten sonra ilk commit’e geçildi.
-
-### 6.2. `.gitignore` Güncellemesi
-
-Mevcut kurallar korunarak aşağıdaki kurallar eklendi:
-
-```gitignore
-# TypeScript build cache
-*.tsbuildinfo
-
-# Environment files
-.env
-.env.*
-!.env.example
-
-# OS generated files
-Thumbs.db
-
-# Local project references
-/references/
-```
-
-- `references/` klasörü silinmedi.
-- `references/` klasörü yalnızca Git takibinin dışında bırakıldı.
-- `node_modules/` ve `dist/` mevcut kurallarla hariç tutuldu.
-- İlk kayıt sırasında kaynak kod veya proje belgeleri değiştirilmedi.
-
-### 6.3. İlk Yerel Commit
-
-- Proje kökünde Git deposu başlatıldı.
-- Başlangıç dalının adı `main` olarak belirlendi.
-- Onaylanan kaynak kodlar, yapılandırmalar, testler ve belgeler kayda alındı.
-- İlk commit bilgileri aşağıdaki gibidir:
-
-```text
-Commit: 3761c4e
-Dal: main
-Mesaj: feat: add initial portfolio foundation with TR/EN support
-Değişiklik: 34 dosya, 4.856 ekleme
-```
-
-- Commit sonrası çalışma alanının temiz olduğu raporlandı.
-- Kullanıcı, commit’i GitHub Desktop uygulamasının History bölümünden görüntüleyerek doğruladı.
-- Remote depo eklenmedi.
-- GitHub’a push yapılmadı.
-- Site yayına alınmadı.
-
-### 6.4. Git Durumu
-
-| Konu | Durum |
-|---|---|
-| Yerel Git deposu | Kuruldu |
-| Ana dal | `main` |
-| İlk commit | `3761c4e` |
-| Remote depo | Yok |
-| GitHub bağlantısı | Yapılmadı |
-| Push | Yapılmadı |
-| Yayın | Yapılmadı |
-
----
-
-## 7. İterasyon 1 Sonucu
-
-İterasyon 1 başarıyla tamamlandı. Projenin teknik temeli kuruldu, Türkçe/İngilizce dil desteği eklendi, Header, mobil menü ve Hero bölümü oluşturuldu.
-
-Kullanıcı tarafından yapılan temel kontroller başarılı oldu. Tarayıcı konsolu, ARIA, odak yönetimi, tüm ekran genişlikleri, erişilebilirlik ve performans denetimleri İterasyon 5’te tamamlanacaktır.
-
-Proje yerel Git deposunda `main` dalında ve ilk commit ile kayıtlıdır. GitHub bağlantısı, uzak depoya gönderim ve canlı yayın henüz yapılmadı.
-
----
-
-## 8. Tamamlanan İterasyon 2
-
-### 8.1. İterasyon Bilgileri
+### 3.1. İterasyon Bilgileri
 
 | Alan | Bilgi |
 |---|---|
 | İterasyon adı | Hero İyileştirmesi, Teknoloji Şeridi ve Projeler Bölümü |
 | Durum | Tamamlandı |
 | Kapsam | Hero iyileştirmesi, TechStrip, Projeler bölümü, navigasyon güncellemesi, TR/EN çeviriler ve veri modeli |
-| Kapsam dışı | Hakkımda, Deneyim, İletişim, Footer, yayın, AI chatbot |
 | Sonuç | Otomatik kontroller ve kullanıcı tarayıcı kontrolleri başarılı |
 
-### 8.2. Yapılan İşler
+### 3.2. Yapılan İşler
 
-- Hero bölümünün dikey boşlukları masaüstünde 96px, mobilde 60px olarak dengelendi.
-- Hero’daki `min-height: calc(100vh - 80px)` yaklaşımı kaldırılarak alt bölümlerin eklenmesine uygun akış sağlandı.
-- Başlık ve unvan alanlarında satır kırılması davranışı optimize edildi.
-- Mor SVG dekoratif obje; Bezier eğrileri, çok katmanlı gradyanlar ve specular highlight yollarıyla zenginleştirildi.
-- Harici 3D motoru veya WebGL eklenmedi.
-- Dekoratif SVG `aria-hidden="true"` olarak işaretlendi.
-- `prefers-reduced-motion` desteği korundu.
-- Hero’ya `#projects` hedefli “Projelerimi incele ↗” / “View Projects ↗” birincil CTA butonu eklendi.
-- Hero ile Projeler arasında TechStrip bölümü oluşturuldu.
-- TechStrip’te React, TypeScript, Node.js ve Python için sade inline SVG ikonlar ve etiketler eklendi.
-- Mobilde `flex-wrap` ile satır kayması sağlandı; sonsuz kaydırma animasyonu eklenmedi.
-- `#projects` hedefli semantik Projeler bölümü oluşturuldu.
-- Projeler bölümünde “Seçilmiş projeler” / “Featured Projects” başlığı eklendi.
-- Masaüstünde iki sütunlu, mobilde tek sütunlu duyarlı proje kartı ızgarası oluşturuldu.
-- “Analitik Panel” ve “Görev Yönetimi” örnek proje kartları eklendi.
-- Kartlarda “Örnek proje” / “Sample project” rozetleri kullanıldı.
-- Kartlarda yerel SVG/CSS ile mock arayüz önizlemeleri oluşturuldu.
-- Kartlarda “İncele ↗” / “View ↗” butonları eklendi.
-- Gerçek demo veya repo bağlantısı olmadığı için kartlardaki “İncele” butonları `aria-disabled="true"` ile pasif hâle getirildi.
-- `href="#"` kullanılmadı.
-- Projeler bölümü başlığının sağında “Tüm projeler” / “All projects” alanı oluşturuldu.
-- Gerçek bağlantı olmadığı için “Tüm projeler” bağlantısı `aria-disabled="true"` ile pasif hâle getirildi.
-- Header navigasyonuna “Projeler” / “Projects” bağlantısı eklendi.
-- Mobil menüye “Projeler” / “Projects” bağlantısı eklendi.
-- `#contact` bağlantısı eklenmedi.
-- TR/EN çeviri tipleri, Türkçe ve İngilizce çeviri dosyaları güncellendi.
-- Yeni bölüm başlıkları, buton metinleri, kart içerikleri ve erişilebilirlik metinleri iki dile eklendi.
-- `ProjectItem` tipine `repoUrl`, `PortfolioIdentity` tipine `allProjectsUrl` alanları eklendi.
-- `projects` veri alanı ve iki örnek proje tanımı eklendi.
-- `allProjectsUrl` alanı `undefined` olarak tanımlandı.
-- Uygulama akışı Hero -> TechStrip -> Projects sırasına göre güncellendi.
+- Hero bölümü iyileştirildi ve `#projects` hedefli CTA butonu eklendi.
+- TechStrip bölümü eklendi.
+- Projeler bölümü ve proje kartı bileşeni oluşturuldu.
+- Header ve mobil menüye Projeler bağlantısı eklendi.
+- TR/EN çeviri yapısı ve tipli veri modeli güncellendi.
 
-### 8.3. Oluşturulan Dosyalar
+### 3.3. Kontrol Sonuçları
 
-- `src/components/ProjectCard/ProjectCard.tsx`
-- `src/components/ProjectCard/ProjectCard.module.css`
-- `src/sections/TechStrip/TechStrip.tsx`
-- `src/sections/TechStrip/TechStrip.module.css`
-- `src/sections/Projects/Projects.tsx`
-- `src/sections/Projects/Projects.module.css`
-
-### 8.4. Güncellenen Dosyalar
-
-- `src/sections/Hero/Hero.tsx`
-- `src/sections/Hero/Hero.module.css`
-- `src/components/Header/Header.tsx`
-- `src/components/MobileNav/MobileNav.tsx`
-- `src/App.tsx`
-- `src/data/portfolio.ts`
-- `src/types/portfolio.ts`
-- `src/i18n/types.ts`
-- `src/i18n/tr.ts`
-- `src/i18n/en.ts`
-- `test/verify-first-iteration.ts`
-
-### 8.5. Otomatik Kontrol Sonuçları
-
-| Komut | Sonuç | Not |
-|---|---|---|
-| `npm run typecheck` | Başarılı | TypeScript tip kontrolü sıfır hata ile tamamlandı. |
-| `npm run lint` | Başarılı | ESLint sıfır hata ve sıfır uyarı ile tamamlandı. |
-| `npm test` | Başarılı | 4/4 birim test geçti. |
-| `npm run build` | Başarılı | Vite üretim derlemesi 51 modül ile hatasız tamamlandı. |
-
-### 8.6. Kullanıcı Tarayıcı Kontrolleri
-
-Kullanıcı tarafından yapılan kontroller sonucunda herhangi bir sorun tespit edilmedi.
-
-Doğrulanan maddeler:
-
-- TR/EN dil geçişi doğru çalışıyor.
-- Header, mobil menü ve Hero CTA üzerinden Projeler bölümüne erişim çalışıyor.
-- Masaüstünde iki sütunlu, mobilde tek sütunlu proje kartı düzeni doğru görünüyor.
-- Yatay taşma sorunu gözlemlenmedi.
-- Pasif “Tüm projeler” ve “İncele” butonları tasarımı bozmadan görüntüleniyor.
-- Genel sayfa akışı ve yeni bölümler beklendiği gibi çalışıyor.
-
-### 8.7. Açık Maddeler
-
-- Gerçek proje bağlantıları henüz eklenmedi.
-- GitHub profili veya “Tüm projeler” için gerçek dış bağlantı henüz eklenmedi.
-- Kartlardaki “İncele” butonları gerçek bağlantı eklenene kadar pasif kalacak.
-- Hero’daki mor SVG dekoratif obje kullanıcı tarafından beğenilmedi; ayrı bir görsel iyileştirme iterasyonunda referans görsel ile yeniden tasarlanacaktır.
-- Chatbot/portföy asistanı, temel portföy ve yayın tamamlandıktan sonra ayrı bir iterasyonda değerlendirilecektir.
-
-### 8.8. Git Durumu
-
-| Konu | Durum |
-|---|---|
-| İterasyon 2 kod commit’i | Kullanıcı tarafından oluşturulacak |
-| Rapor güncellemesi | Bu bölüm eklendikten sonra ayrı commit ile kaydedilecek |
-| GitHub’a gönderim | Yapılmadı |
-| Yayın | Yapılmadı |
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- TR/EN geçişi, proje bölümüne erişim ve responsive düzen kullanıcı tarafından doğrulandı.
 
 ---
 
-## 9. Rapor Güncelleme Kuralı
+## 4. Tamamlanan İterasyon 3
 
-Bu rapor, her iterasyon tamamlandığında güncellenecektir.
-
-Her yeni iterasyon için rapora şu bilgiler eklenecektir:
-
-- İterasyon adı ve amacı.
-- Başlangıç ve tamamlanma tarihi.
-- Yapılan işlerin ayrıntılı listesi.
-- Yapılan otomatik kontroller.
-- Antigravity raporlarındaki sonuçlar.
-- Kullanıcı tarafından yapılan manuel kontroller.
-- Alınan tasarım ve içerik kararları.
-- Değişen veya ertelenen işler.
-- Açık kalan maddeler.
-- Git commit bilgisi.
-- GitHub ve yayın durumu.
-
-Planlanan ancak henüz yapılmayan işler, tamamlanmış işler bölümüne eklenmeyecektir. Bunun yerine “Sonraki Aşamalar” bölümünde ayrı tutulacaktır.
-
----
-
-## 9. Tamamlanan İterasyon 3
-
-### 9.1. İterasyon Bilgileri
+### 4.1. İterasyon Bilgileri
 
 | Alan | Bilgi |
 |---|---|
 | İterasyon adı | Hakkımda, Araştırma, Eğitim ve Deneyim Bölümleri |
 | Durum | Tamamlandı |
-| Kapsam | TechStrip güncellemesi, Hakkımda, TÜBİTAK araştırma vurgusu, teknoloji kategorileri, eğitim, gruplanmış deneyimler, navigasyon ve TR/EN destek |
-| Kapsam dışı | İletişim, Footer, yayın, AI chatbot |
+| Kapsam | Hakkımda, TÜBİTAK araştırma vurgusu, eğitim, teknoloji kategorileri, deneyim grupları, navigasyon ve TR/EN destek |
 | Sonuç | Otomatik kontroller ve kullanıcı tarayıcı kontrolleri başarılı |
+
+### 4.2. Yapılan İşler
+
+- Hakkımda bölümü, TÜBİTAK 2209-A araştırma vurgusu, eğitim bilgisi ve teknoloji kategorileri eklendi.
+- Deneyimler Software Persona, HSD İnönü ve Habitat Association gruplarına göre yapılandırıldı.
+- Gerçek Google Drive sertifika bağlantıları eklendi.
+- Header ve mobil menü güncellendi.
+- TR/EN çeviri yapısı genişletildi.
+
+### 4.3. Kontrol Sonuçları
+
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- Yeni bölümler, sertifika bağlantıları ve responsive görünüm kullanıcı tarafından doğrulandı.
+
+---
+
+## 5. Tamamlanan İterasyon 4
+
+### 5.1. İterasyon Bilgileri
+
+| Alan | Bilgi |
+|---|---|
+| İterasyon adı | İletişim, Footer ve Navigasyon Tamamlama |
+| Durum | Tamamlandı |
+| Kapsam | İletişim bölümü, kopyalanabilir e-posta alanı, Footer, Hero CTA bağlantıları, Header/MobileNav navigasyonu |
+| Sonuç | Otomatik kontroller ve kullanıcı tarayıcı kontrolleri başarılı |
+
+### 5.2. Yapılan İşler
+
+- `#contact` hedefli İletişim bölümü oluşturuldu.
+- `mailto:` tabanlı e-posta bağlantısı ve kopyalanabilir e-posta alanı eklendi.
+- LinkedIn ve GitHub bağlantıları güvenli dış bağlantı olarak yapılandırıldı.
+- Footer bileşeni, telif satırı, sosyal bağlantılar ve başa dön bağlantısı eklendi.
+- Header ve mobil menüye İletişim bağlantısı eklendi.
+- Hero CTA butonları ilgili bölümlere bağlandı.
+
+### 5.3. Kontrol Sonuçları
+
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- TR/EN geçişi, iletişim bölümü, Footer ve navigasyon kullanıcı tarafından doğrulandı.
+
+---
+
+## 6. Tamamlanan İterasyon 5A
+
+### 6.1. İterasyon Bilgileri
+
+| Alan | Bilgi |
+|---|---|
+| İterasyon adı | Gerçek Projeler ve İçerik Dürüstlüğü |
+| Durum | Tamamlandı |
+| Kapsam | Gerçek proje içerikleri, Hero kişiselleştirmesi, SEO ve meta optimizasyonları |
+| Sonuç | Örnek proje verileri kaldırıldı; gerçek proje içerikleri eklendi |
+
+### 6.2. Yapılan İşler
+
+- Örnek analitik panel ve görev yönetimi projeleri kaldırıldı.
+- Portfolio Website ve TÜBİTAK 2209-A gerçek proje içerikleri eklendi.
+- Portfolio Website kartına GitHub bağlantısı eklendi.
+- TÜBİTAK 2209-A kartına onay durumu rozeti eklendi.
+- Hero metni Abdulkadir Işık’ın gerçek akademik ve teknik odağına göre güncellendi.
+- `index.html` başlığı, meta açıklaması ve dinamik dil desteği güncellendi.
+
+### 6.3. Kontrol Sonuçları
+
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- Gerçek proje içerikleri, GitHub bağlantısı ve SEO güncellemeleri doğrulandı.
+
+---
+
+## 7. Tamamlanan İterasyon 5B
+
+### 7.1. İterasyon Bilgileri
+
+| Alan | Bilgi |
+|---|---|
+| İterasyon adı | Görsel Rafinasyon, Tipografi ve Mikro Etkileşimler |
+| Durum | Tamamlandı |
+| Kapsam | Tipografi, bölüm boşlukları, kart/buton mikro etkileşimleri, responsive denge ve erişilebilirlik |
+| Sonuç | Görsel hiyerarşi ve responsive denge iyileştirildi |
+
+### 7.2. Yapılan İşler
+
+- Bölüm başlıkları, Hero hiyerarşisi ve paragraf genişlikleri standartlaştırıldı.
+- Ritmik boşluk sistemi genişletildi.
+- Proje kartları, butonlar, teknoloji etiketleri ve Footer için mikro etkileşimler eklendi.
+- Klavye odak görünürlüğü ve `prefers-reduced-motion` desteği güçlendirildi.
+- 320px–1440px aralığında yatay taşma kontrolü yapıldı.
+
+### 7.3. Kontrol Sonuçları
+
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- Responsive görünüm ve mikro etkileşimler kullanıcı tarafından doğrulandı.
+
+---
+
+## 8. Tamamlanan İterasyon 6
+
+### 8.1. İterasyon Bilgileri
+
+| Alan | Bilgi |
+|---|---|
+| İterasyon adı | Referans Esaslı Renk ve Yüzey Denemeleri |
+| Durum | Tamamlandı |
+| Kapsam | Referans site incelemesi, Karbon–Çelik ve Karbon–Kırmızı karşılaştırma önizlemesi |
+| Sonuç | Karbon–Kırmızı tasarım yönü kullanıcı tarafından seçildi |
+
+### 8.2. Yapılan İşler
+
+- Referans site kaynak dosyaları üzerinden renk, kart, kenarlık ve animasyon tanımları incelendi.
+- `preview-comparison.html` dosyası ile Karbon–Çelik ve Karbon–Kırmızı seçenekleri karşılaştırıldı.
+- Karbon–Kırmızı yönü kullanıcı tarafından tercih edildi.
+
+### 8.3. Karar
+
+- Kömür siyahı zemin, grafit kartlar, açık nötr metinler ve kiremit kırmızısı ana buton vurgusu benimsendi.
+- Referans site birebir kopyalanmadı; yalnızca görsel atmosfer ve yerleşim mantığından yararlanıldı.
+
+---
+
+## 9. Tamamlanan İterasyon 7
+
+### 9.1. İterasyon Bilgileri
+
+| Alan | Bilgi |
+|---|---|
+| İterasyon adı | Karbon–Kırmızı Temel Görünümün Uygulanması |
+| Durum | Tamamlandı |
+| Kapsam | Renk sistemi, kart yüzeyleri, metin hiyerarşisi ve temel görsel derinlik |
+| Sonuç | Karbon–Kırmızı tema portföye uygulandı |
 
 ### 9.2. Yapılan İşler
 
-- TechStrip bölümü `Python · Java · React · SQL` teknolojileriyle güncellendi.
-- Python ve Java “Core” / “Güçlü” rozetiyle, React ve SQL “Learning” / “Öğreniliyor” rozetiyle gösterildi.
-- Sade inline SVG ikonlar kullanıldı; mobilde `flex-wrap` davranışı korundu.
-- `#about` hedefli Hakkımda bölümü oluşturuldu.
-- Türkçe ve İngilizce biyografi metinleri eklendi.
-- TÜBİTAK 2209-A derin öğrenme araştırması ayrı “Araştırma” / “Research” vurgusu olarak eklendi.
-- Teknoloji ve ilgi alanları kategorilere ayrıldı:
-  - Güçlü olunan teknolojiler: Python, Java, Kotlin.
-  - Öğrenilmekte olan teknolojiler: React, SQL.
-  - İlgi alanları: Yapay Zekâ, Makine Öğrenmesi, Mobil Uygulama Geliştirme.
-- Eğitim bilgisi eklendi: İnönü Üniversitesi, Bilgisayar Mühendisliği Lisansı, 08/2023 – 07/2028, Malatya.
-- `#experience` hedefli Deneyim bölümü oluşturuldu.
-- Deneyimler kurumlara göre gruplandı.
-- Software Persona grubunda Software Engineering Intern rolü ve sertifika bağlantısı eklendi.
-- Huawei Student Developers (HSD) İnönü grubunda Vice President of Social Media ve Social Media and Design Team Member rolleri tek grup altında birleştirildi.
-- Habitat Association grubunda Artificial Intelligence Tools Instructor ve Scratch Instructor rolleri tek grup altında birleştirildi.
-- Gerçek Google Drive sertifika bağlantıları ilgili deneyim kartlarına eklendi.
-- Dış bağlantılar `target="_blank"` ve `rel="noopener noreferrer"` ile açılacak şekilde yapılandırıldı.
-- Header ve mobil menüye Hakkımda ve Deneyim bağlantıları eklendi.
-- `#contact` bağlantısı eklenmedi.
-- TR/EN çeviri tipleri, Türkçe ve İngilizce çeviri dosyaları güncellendi.
-- Hakkımda, araştırma, eğitim, teknoloji kategorileri, deneyim grupları, roller ve sertifika bağlantıları için tipli veri modeli güncellendi.
-- Uygulama akışı Hero -> TechStrip -> Projects -> About -> Experience sırasına göre güncellendi.
-- Gerçek isim ve monogram bilgisi verilmediği için “Ad Soyad” ve “AS” yer tutucuları korundu.
+- Ana zemin `#0D0D0D`, kart yüzeyleri `#1A1A1A`, ana metin `#F3F5F9`, ikincil metin `#B8BDD0` ve ana vurgu `#BA2D0B` olarak tanımlandı.
+- Lacivert ve yeşil deneme yüzeyleri nötr Karbon–Kırmızı yapıya uyumlandırıldı.
+- Hafif radyal arka plan derinliği ve ince kart kenarlıkları eklendi.
+- Aşırı parlama, neon çerçeve ve hareketli arka plan kullanılmadı.
 
-### 9.3. Otomatik Kontrol Sonuçları
+### 9.3. Kontrol Sonuçları
 
-| Komut | Sonuç | Not |
-|---|---|---|
-| `npm test` | Başarılı | 4/4 birim test geçti. |
-| `npm run typecheck` | Başarılı | TypeScript tip kontrolü sıfır hata ile tamamlandı. |
-| `npm run lint` | Başarılı | ESLint sıfır hata ve sıfır uyarı ile tamamlandı. |
-| `npm run build` | Başarılı | Vite üretim derlemesi 55 modül ile hatasız tamamlandı. |
-| Geliştirme sunucusu | Aktif | `http://localhost:3000/` adresinde HTTP 200 yanıtı alındı. |
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- Renk temasının temel bölümlerde tutarlı çalıştığı doğrulandı.
 
-### 9.4. Kullanıcı Tarayıcı Kontrolleri
+---
 
-Kullanıcı tarafından yapılan kontroller sonucunda herhangi bir sorun tespit edilmedi.
+## 10. Tamamlanan İterasyon 8
 
-Doğrulanan maddeler:
+### 10.1. İterasyon Bilgileri
 
-- TR/EN dil geçişinde tüm yeni içerikler doğru şekilde güncelleniyor.
-- Header ve mobil menü üzerinden Hakkımda ve Deneyim bölümlerine erişim çalışıyor.
-- TÜBİTAK 2209-A araştırma vurgusu doğru görüntüleniyor.
-- Teknoloji kategorileri ve eğitim bilgisi doğru görüntüleniyor.
-- Software Persona, HSD İnönü ve Habitat Association deneyim grupları doğru sıralanıyor.
-- HSD ve Habitat altındaki birden fazla rol tek grup içinde görüntüleniyor.
-- Google Drive sertifika bağlantıları doğru şekilde açılıyor.
-- Mobil ve masaüstü görünümlerde yatay taşma sorunu gözlemlenmedi.
-- Yeni bölümler mevcut koyu, lavanta/mor ve turkuaz tasarım diliyle uyumlu görünüyor.
+| Alan | Bilgi |
+|---|---|
+| İterasyon adı | AI. Kimliği, Açılış Animasyonu, Proje Vitrini, Yetenekler Paneli ve Credentials Sekmeleri |
+| Durum | Tamamlandı |
+| Kapsam | Karbon–Kırmızı temel, görsel atmosfer, yeni etkileşimler ve yapısal bölüm güncellemeleri |
+| Sonuç | Yeni etkileşimli portföy yapısı kuruldu |
 
-### 9.5. Açık Maddeler
+### 10.2. Yapılan İşler
 
-- Gerçek isim ve monogram bilgisi henüz eklenmedi.
-- İletişim bölümü ve Footer henüz oluşturulmadı.
-- GitHub profili ve “Tüm projeler” için gerçek dış bağlantı henüz eklenmedi.
-- Kartlardaki “İncele” butonları gerçek proje bağlantıları eklenene kadar pasif kalacak.
-- Hero’daki mor SVG dekoratif obje ayrı bir görsel iyileştirme iterasyonunda yeniden tasarlanacaktır.
-- Chatbot/portföy asistanı, temel portföy ve yayın tamamlandıktan sonra ayrı bir iterasyonda değerlendirilecektir.
+- “Abdulkadir Işık” kimliği ve “AI.” kişisel monogramı siteye uygulandı.
+- `IntroSplash` bileşeni ile kısa, atlanabilir açılış animasyonu eklendi.
+- `sessionStorage` ile açılış animasyonunun gereksiz tekrarı engellendi.
+- `prefers-reduced-motion` desteği korundu.
+- Projeler bölümü, sayfa kaydırmasını ele geçirmeden çalışan yatay vitrin yapısına dönüştürüldü.
+- Yetenekler bölümünde teknoloji logolarına tıklandığında ilgili detay kartlarının açılması sağlandı.
+- Eğitim, Sertifikalar ve Topluluk Aktiviteleri için üç sekmeli `Credentials` bölümü eklendi.
+- Gerçek Google Drive sertifika bağlantıları korundu; eksik içerik için boş durum tasarımı kullanıldı.
+- Hero’daki soyut ribbon vektörü kaldırıldı ve profil fotoğrafı için görsel alan oluşturuldu.
 
-### 9.6. Git Durumu
+### 10.3. Kontrol Sonuçları
+
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- Canlı tarayıcı otomasyonu bulunmadığı için bazı görsel ve etkileşimli kontroller kullanıcı incelemesine bırakıldı.
+
+---
+
+## 11. Tamamlanan İterasyon 9
+
+### 11.1. İterasyon Bilgileri
+
+| Alan | Bilgi |
+|---|---|
+| İterasyon adı | Arayüz İyileştirmeleri ve Mikro Etkileşimler |
+| Durum | Tamamlandı |
+| Kapsam | Sabit menü, menü geçişleri, proje geçiş efektleri, ScrollReveal, isim güncellemesi, renkli logolar, yerleşim dengesi, iletişim düzeni ve yuvarlak profil fotoğrafı |
+| Sonuç | Arayüz daha akıcı, dengeli ve kişisel hâle getirildi |
+
+### 11.2. Yapılan İşler
+
+- Üst menü `position: sticky` ile sabitlendi.
+- Masaüstü ve mobil menülerde aktif bölümü gösteren kayan switch göstergesi eklendi.
+- Projeler bölümünde kısa fade-in/fade-out geçişleri ve merkez odaklı vitrin düzeni uygulandı.
+- `ScrollReveal` bileşeni ile bölümlerin kaydırıldıkça tek seferlik yumuşak şekilde görünmesi sağlandı.
+- “Ad Soyad” ve “AS” yer tutucuları “Abdulkadir Işık” ve “AI.” ile değiştirildi.
+- Python, Java, Kotlin ve React için resmî renkli teknoloji ikonları kullanıldı.
+- SQL için resmî marka logosu bulunmadığından nötr, markasız veritabanı yer tutucu ikonu kullanıldı.
+- İçerik genişliği, kenar boşlukları ve bölüm hizalamaları dengelendi.
+- İletişim bölümü kompakt forma getirildi.
+- Hero’daki profil fotoğrafı yuvarlak çerçeveye alındı.
+
+### 11.3. Kontrol Sonuçları
+
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- Canlı tarayıcı otomasyonu bulunmadığı için görsel yerleşim, menü davranışı ve etkileşimler kullanıcı incelemesine bırakıldı.
+
+---
+
+## 12. Tamamlanan İterasyon 10
+
+### 12.1. İterasyon Bilgileri
+
+| Alan | Bilgi |
+|---|---|
+| İterasyon adı | Referans Esaslı Menü Davranışı ve Yerleşim İyileştirmeleri |
+| Durum | Tamamlandı |
+| Kapsam | Menü switch davranışı, kaydırma senkronu, yerleşim dengesi ve bölüm geçişleri |
+| Sonuç | Aktif menü göstergesi tıklama ve kaydırma konumuna göre doğru şekilde çalışacak şekilde güncellendi |
+
+### 12.2. Yapılan İşler
+
+- Menü göstergesinin sürekli “Ana sayfa” üzerinde kalmasına neden olan ölçüm sorunu düzeltildi.
+- `getBoundingClientRect()` tabanlı hassas konum hesaplaması eklendi.
+- `IntersectionObserver` ve `requestAnimationFrame` ile kaydırma konumuna göre aktif bölüm algılaması kuruldu.
+- Menü tıklamalarında hedef bölüm geçici olarak kilitlenerek göstergenin doğru öğeye kayması sağlandı.
+- TR/EN dil değişiminde menü metin uzunluklarına uyum sağlandı.
+- Sabit menünün bölüm başlıklarını kapatmaması için `scroll-margin-top` güncellendi.
+- İçerik genişliği, kenar boşlukları ve dikey bölüm ritmi yeniden dengelendi.
+- About, Contact, Skills, Projects ve Hero stillerinde Karbon–Kırmızı uyumu güçlendirildi.
+
+### 12.3. Kontrol Sonuçları
+
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- Canlı tarayıcı otomasyonu bulunmadığı için menü hareketi, kaydırma senkronu ve responsive davranış kullanıcı incelemesine bırakıldı.
+
+---
+
+## 13. Tamamlanan İterasyon 10B
+
+### 13.1. İterasyon Bilgileri
+
+| Alan | Bilgi |
+|---|---|
+| İterasyon adı | Hakkımda Bölümünün Yeniden Yapılandırılması ve Açılış Sayfasının Eklenmesi |
+| Durum | Tamamlandı |
+| Kapsam | Ayrı Hakkımda bölümünün kaldırılması, birleşik Tanıtım/Overview bölümü ve Landing açılış bölümü |
+| Sonuç | Portföy daha odaklı bir açılış ve kişisel tanıtım akışına kavuştu |
+
+### 13.2. Yapılan İşler
+
+- Ayrı `#about` Hakkımda bölümü, menü bağlantısı ve ilgili TR/EN çeviri anahtarları kaldırıldı.
+- Eski Hakkımda verileri bilgi kaybı olmadan birleşik Tanıtım/Overview bölümüne taşındı.
+- `#intro` hedefli birleşik kişisel tanıtım bölümü oluşturuldu.
+- Bu bölümde yuvarlak profil fotoğrafı, kısa biyografi, özet göstergeler, teknoloji şeridi, öne çıkan bilgi kartları ve ilgili bölümlere geçiş bağlantıları yer aldı.
+- TÜBİTAK 2209-A, İnönü Üniversitesi eğitimi ve topluluk çalışmaları ilgili kartlara ve `Credentials` sekmelerine bağlandı.
+- `#home` hedefli sade Landing açılış bölümü eklendi.
+- Landing bölümünde yalnızca “Abdulkadir Işık” ismi, koyu temalı yer tutucu görsel alanı ve “Portföyü Keşfet” aksiyonu yer aldı.
+- `TechIcon` bileşeni ile Python, Java, Kotlin ve React için resmî renkli ikonlar; SQL için nötr markasız yer tutucu ikon kullanıldı.
+- Sıralı ScrollReveal geçişleri güçlendirildi.
+- Yeni sayfa akışı şu şekilde oluşturuldu: `#home` → `#intro` → `#projects` → `#skills` → `#credentials` → `#contact`.
+
+### 13.3. Kontrol Sonuçları
+
+- `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` başarılı tamamlandı.
+- 5/5 birim test başarılı geçti.
+- Canlı tarayıcı otomasyonu bulunmadığı için responsive yerleşim, menü davranışı, kaydırma efektleri ve etkileşimler kullanıcı incelemesine bırakıldı.
+
+---
+
+## 14. Git Durumu
 
 | Konu | Durum |
 |---|---|
-| İterasyon 3 kod commit’i | Yapıldı |
-| Rapor güncellemesi | Bu bölüm eklendikten sonra ayrı commit ile kaydedilecek |
-| GitHub’a gönderim | Yapılmadı |
-| Yayın | Yapılmadı |
-
-## 10. Tamamlanan İterasyon 4
-
-### 10.1. İterasyon 4 Hedefi
-İterasyon 4'ün hedefi; `#contact` hedefli İletişim bölümünün kurulması, e-posta ve profesyonel ağ bağlantılarının eklenmesi, kopyalanabilir e-posta metninin sunulması, Footer bileşeninin oluşturulması, Hero CTA butonlarının ("Projelerimi incele" ve "İletişime geç") ilgili bölümlere tam bağlanması ve Header/MobileNav navigasyonunun tamamlanmasıdır.
-
-### 10.2. Uygulanan Değişiklikler
-- `src/data/portfolio.ts` içine e-posta, GitHub ve LinkedIn bağlantı alanları entegre edildi.
-- `src/i18n/types.ts`, `src/i18n/tr.ts` ve `src/i18n/en.ts` dosyaları İletişim, Footer, Header navigasyon ve Hero buton metinleri ile güncellendi.
-- `src/sections/Contact/Contact.tsx` ve `Contact.css` oluşturuldu; semantik `<section id="contact">` eklendi.
-- `src/components/Footer/Footer.tsx` ve `Footer.css` oluşturuldu; telif satırı, monogram marka bağlantısı, sosyal ikonlar ve başa dön bağlantısı yerleştirildi.
-- `src/sections/Hero/Hero.tsx` ve `Hero.module.css` içinde "Projelerimi incele" (`#projects`) ve "İletişime geç" (`#contact`) butonları erişilebilir ve odaklanabilir bağlantılara dönüştürüldü.
-- `src/components/Header/Header.tsx` ve `src/components/MobileNav/MobileNav.tsx` içine "İletişim" (`#contact`) bağlantısı eklendi.
-- `src/App.tsx` akışı güncellenerek `Footer` bileşeni semantik olarak `<main>` sonrasına dahil edildi.
-
-### 10.3. İletişim Bölümü
-- Semantik `<section id="contact">` ve `<h2>` başlığı ile kuruldu.
-- E-posta butonu doğrudan `mailto:` protokolüyle çalışacak şekilde yapılandırıldı.
-- E-posta butonunun hemen altında `portfolioData.email` adresini içeren düz metin alanı oluşturuldu (`user-select: all` ile tek tıkla kopyalanabilir).
-- LinkedIn ve GitHub dış bağlantıları `target="_blank"` ve `rel="noopener noreferrer"` ile güvenli biçimde bağlandı.
-- Mobilde dikey yığılan, geniş ekranlarda yatay hizalanan duyarlı kart düzeni uygulandı.
-
-### 10.4. Footer
-- Sayfanın en altında semantik `<footer>` olarak konumlandırıldı.
-- "AS" monogramlı ana sayfaya dönüş marka logosu (`#home`) eklendi.
-- E-posta, LinkedIn ve GitHub için anlamlı `aria-label` değerlerine sahip buton bağlantıları yerleştirildi.
-- Dinamik yıl (`new Date().getFullYear()`) içeren telif satırı eklendi.
-- Sayfanın en üstüne yumuşak kaydıran "Başa dön" (`#home`) bağlantısı eklendi.
-
-### 10.5. Hero CTA Güncellemeleri
-- "Projelerimi incele" butonu `#projects` bölümüne doğrudan bağlandı.
-- "İletişime geç" ikincil butonu `#contact` bölümüne doğrudan bağlandı.
-- Butonlar tam klavye erişilebilirliği (`:focus-visible`), dokunmatik hedef büyüklüğü (min. 48px) ve yumuşak kaydırma uyumluluğu ile yapılandırıldı.
-
-### 10.6. Header Güncellemeleri
-- Masaüstü Header menüsüne "İletişim" (`#contact`) bağlantısı eklendi.
-- Mobil menü (`MobileNav`) çekmecesine "İletişim" bağlantısı eklendi.
-- Mobil menü bağlantısına tıklandığında menünün otomatik kapanma davranışı korundu.
-
-### 10.7. Erişilebilirlik İyileştirmeleri
-- Tüm buton ve bağlantılara anlamlı `aria-label` tanımlandı.
-- Tüm ikon SVG'lerine `aria-hidden="true"` ve `focusable="false"` öznitelikleri verildi.
-- Dış bağlantılara güvenlik ve gizlilik için `rel="noopener noreferrer"` uygulandı.
-- Odaklanabilir tüm öğelerde görünür odak çerçevesi (`outline`) sağlandı.
-- `prefers-reduced-motion` durumunda yumuşak kaydırma tarayıcı varsayılanına saygı gösterecek şekilde korundu.
-
-### 10.8. Test ve Doğrulama Sonuçları
-- `npm run lint`: ESLint sıfır hata ve sıfır uyarı ile tamamlandı.
-- `npm run typecheck`: TypeScript tip kontrolü sıfır hata ile tamamlandı.
-- `npm test`: 4/4 birim test başarıyla geçti (çift dilli anahtar eşitliği, kimlik verisi, çeviriler).
-- `npm run build`: Vite üretim derlemesi (57 modül) hatasız tamamlandı.
-- Geliştirme sunucusu: `http://localhost:3000/` adresinde başarıyla çalışıyor (`200 OK`).
-
-### 10.9. Bilinen Sınırlamalar ve Sonraki Adımlar
-- **Kapsam Dışı Bırakılanlar:** Çalışan iletişim formu backend sunucusu, harici e-posta gönderme API'si, bağımsız proje detay sayfaları ve tema değiştirici (dark mode toggle) bu iterasyona dahil edilmemiştir.
-- **Sonraki Adımlar:**
-  - İterasyon 5: Bütünleşik kalite kontrolleri (ekran genişlikleri, tarayıcı uyumluluğu, Lighthouse denetimleri).
-  - İterasyon 6: Canlı yayın ve teslim hazırlıkları.
-  - İterasyon 7: Görsel tasarım ince ayarları ve Hero mor SVG objesinin yeniden tasarımı.
-  - İterasyon 8: Kişisel AI chatbot / portföy asistanı.
+| Aktif dal | `main` |
+| Önceki kararlı commit | `14726a0` |
+| Güncel kod commit’i | `20e9cd8` |
+| Commit mesajı | `feat(ui): add landing page, unified overview section, carbon-red theme, project showcase, skills panel and credentials tabs` |
+| Merge durumu | `design/green-orange` dalı `main` dalına çakışmasız şekilde merge edildi |
+| `main` durumu | `origin/main`’e göre 1 commit ileride |
+| `design/green-orange` dalı | `main` ile aynı commit’te; henüz silinmedi |
+| GitHub’a gönderim | Henüz yapılmadı |
+| Force push | Gerekmiyor |
+| Bu docs güncellemesi | Kullanıcı tarafından manuel olarak commit edilecek |
+| Planlanan docs commit mesajı | `docs: update progress report after iteration 10B` |
 
 ---
 
-## 11. Tamamlanan İterasyon 5A: Gerçek Projeler ve İçerik Dürüstlüğü
+## 15. Bilinen Sınırlamalar ve Açık Maddeler
 
-### 11.1. İterasyon 5A Hedefi
-- Portföy projesini dürüst, gerçek ve doğrulanabilir içeriklerle güncellemek.
-- Örnek/sahte (placeholder) proje verilerini kaldırıp yerine iki gerçek projeyi konumlandırmak:
-  1. Geliştirilmekte olan kişisel portföy projesi (Portfolio Website).
-  2. Onaylanmış üniversite öğrencisi araştırma projesi (TÜBİTAK 2209-A).
-- Kart etkileşimlerini içerik gerçekliğine göre optimize etmek (tıklanamaz/ölü butonları kaldırıp uygun durum rozetleri ile değiştirmek).
-- Hero tanıtım metnini portföy sahibinin gerçek akademik ve teknik odağına göre kişiselleştirmek.
-- `index.html` ve çift dilli meta başlık/açıklama (SEO) katmanını güncellemek.
-
-### 11.2. Gerçek Proje İçerikleri
-- Sahte analitik dashboard ve görev yönetim API verileri (`isSample: true`) veri katmanından ve çevirilerden tamamen temizlendi.
-- `src/data/portfolio.ts` ve i18n çeviri dosyalarında (`tr.ts`, `en.ts`) iki gerçek proje yapılandırıldı:
-  - `portfolio-website` (`isSample: false`)
-  - `tubitak-2209-a` (`isSample: false`)
-
-### 11.3. Portfolio Website Projesi
-- **Başlık:** "Portfolio Website"
-- **Türkçe Açıklama:** "React, TypeScript ve Vite ile geliştirilen, Türkçe/İngilizce destekli kişisel yazılım geliştirici portföy web sitesi."
-- **İngilizce Açıklama:** "A personal software developer portfolio website built with React, TypeScript, and Vite, featuring bilingual TR/EN support."
-- **Teknolojiler:** `React`, `TypeScript`, `Vite`, `CSS`
-- **GitHub Bağlantısı:** `https://github.com/Abdulkadir-isk/portfolio`
-- **Buton Metni:** TR: "GitHub’da incele" / EN: "View on GitHub"
-- **Durum Rozeti:** TR: "Geliştirme aşamasında" / EN: "In development"
-- **Kart Önizleme Görseli:** Kod editörü ve portföy web arayüzünü temsil eden modern vektör SVG çizimi.
-
-### 11.4. TÜBİTAK 2209-A Projesi
-- **Başlık:** "TÜBİTAK 2209-A Projesi" (EN: "TÜBİTAK 2209-A Project")
-- **Türkçe Açıklama:** "TÜBİTAK 2209-A kapsamında onaylanan üniversite öğrencisi araştırma projesi. Proje çalışmaları yakında başlayacaktır."
-- **İngilizce Açıklama:** "A university student research project approved under the TÜBİTAK 2209-A programme. Project work will begin soon."
-- **Teknolojiler:** TR: `Araştırma` / EN: `Research`
-- **GitHub Bağlantısı:** Yok (`undefined`)
-- **Canlı Demo:** Yok (`undefined`)
-- **Buton:** Yok
-- **Durum Rozeti:** TR: "Onaylandı — Yakında" / EN: "Approved — Coming soon"
-- **Kart Önizleme Görseli:** Derin öğrenme ve yapay zekâ araştırma ağını temsil eden sinir ağı grafiği vektör SVG çizimi.
-
-### 11.5. Proje Kartı Davranışı
-- Portfolio Website kartında GitHub reposuna yönlendiren "GitHub’da incele ↗" butonu aktifleştirildi (`target="_blank"`, `rel="noopener noreferrer"`, anlamlı `aria-label`).
-- TÜBİTAK 2209-A kartında soluk/devre dışı "İncele" butonu tamamen kaldırıldı. Tıklanamaz veya boş link bırakılmadı.
-- Butonun yerine kartın alt bölümünde onay durumunu ve yakında başlayacağını gösteren özel bir durum rozeti (`.statusNotice`) ve parlayan yeşil durum göstergesi (`.statusDot`) konumlandırıldı (`role="status"`).
-- Kartların üst metadata satırı (`.metaRow`) kart yüksekliklerinin ve başlıklarının masaüstü grid düzeninde kusursuz hizalanması için `min-height` ile korundu.
-
-### 11.6. Hero Metni Güncellemesi
-- Hero tanıtım paragrafı portföy sahibinin gerçek arka planına göre güncellendi:
-  - **TR:** "Bilgisayar mühendisliği öğrencisiyim. React, TypeScript ve modern web teknolojileri üzerine çalışıyor, kişisel projeler ve araştırma alanlarımda gelişmeye devam ediyorum."
-  - **EN:** "I am a Computer Engineering student focused on React, TypeScript, and modern web technologies, continuing to grow through personal projects and research."
-- Mevcut i18n şeması ve bileşen mimarisi korundu.
-
-### 11.7. SEO Güncellemeleri
-- `index.html` meta etiketleri ve sayfa başlığı güncellendi:
-  - `<title>Abdulkadir Işık | Yazılım Geliştirici Portföyü</title>`
-  - `<meta name="description" content="React, TypeScript ve modern web teknolojileriyle geliştirilen kişisel yazılım geliştirici portföyü." />`
-- `LanguageProvider.tsx` ile dinamik başlık ve meta açıklama entegrasyonu doğrulandı:
-  - Türkçe seçimde: "Abdulkadir Işık | Yazılım Geliştirici Portföyü"
-  - İngilizce seçimde: "Abdulkadir Işık | Software Developer Portfolio" ve İngilizce meta açıklama.
-
-### 11.8. Test ve Doğrulama Sonuçları
-- `npm run lint`: ESLint 0 hata ve 0 uyarı ile tamamlandı.
-- `npm run typecheck`: TypeScript tip kontrolü (`tsc --noEmit`) 0 hata ile tamamlandı.
-- `npm test`: Node.js test runner ile 4/4 test başarılı geçti.
-- `npm run build`: Vite ve `tsc -b` üretim derlemesi hatasız tamamlandı.
-- Geliştirme sunucusu: `http://localhost:3000/` ve `http://localhost:3001/` adreslerinde 200 OK yanıtı ile çalışıyor.
-
-### 11.9. Bilinen Sınırlamalar ve Sonraki Adımlar
-- **Kapsam Dışı Bırakılanlar:** İterasyon 5A içerik ve dürüstlük odaklı olup, genel görsel rafine etme ve responsive ince ayarları İterasyon 5B'de ele alınmıştır.
-- **Tamamlanan Devam Adımı:** İterasyon 5B başarıyla tamamlandı.
+- İletişim bölümündeki e-posta adresi hâlâ örnek/yer tutucu değerdir: `abdkadirisk@example.com`. Yayın öncesinde gerçek e-posta adresiyle değiştirilmelidir.
+- `preview-comparison.html` dosyası geçici karşılaştırma önizlemesi olarak diskte korunmaktadır; son kod commit’ine dahil edilmedi.
+- Antigravity ortamında etkileşimli gerçek tarayıcı otomasyonu bulunmadığı için aşağıdaki kontroller tam olarak doğrulanamadı:
+  - Tüm ekran genişliklerinde görsel yerleşim ve yatay taşma kontrolü.
+  - Üst menü switch göstergesinin canlı tıklama ve kaydırma davranışı.
+  - TR/EN geçişinde menü göstergesinin canlı davranışı.
+  - Proje vitrininin dokunmatik ve klavye etkileşimleri.
+  - ScrollReveal animasyonlarının canlı görünümü.
+  - Hero profil fotoğrafının farklı ekran boyutlarındaki kadrajı.
+  - Klavye odak gezintisi ve kapsamlı erişilebilirlik denetimi.
+- Java logosu ticari marka kısıtlamalarına tabidir. Kişisel portföy kullanımında risk görülürse sade, markasız bir ikonla değiştirilebilir.
+- AI asistanı henüz eklenmedi; ayrı bir iterasyonda değerlendirilecektir.
+- Canlı yayın henüz yapılmadı.
 
 ---
 
-## 12. Tamamlanan İterasyon 5B: Görsel Rafinasyon, Tipografi ve Mikro Etkileşimler
+## 16. Sonraki Aşamalar
 
-### 12.1. İterasyon 5B Hedefi
-- İşlevsel ve içerik olarak tamamlanan portföyün görsel kalitesini ve estetik dengesini rafine etmek.
-- Bölüm başlıkları, kartlar ve paragraflar arasında tutarlı bir tipografik hiyerarşi oluşturmak.
-- Mobil ve masaüstü dikey boşluklarını (`padding` / `margin`) ritmik ve dengeli bir sisteme oturtmak.
-- Kartlara, butonlara ve bağlantılara abartısız, performans dostu hover ve `:focus-visible` mikro etkileşimleri eklemek (150–220ms geçişler).
-- `prefers-reduced-motion` erişilebilirlik desteği sağlamak ve 320px–1440px ekran genişliklerinde sıfır yatay taşma garantisi vermek.
+### İterasyon 11 — Kalan Arayüz Eksikleri ve İçerik Tamamlama
 
-### 12.2. Tipografi ve Görsel Hiyerarşi
-- **Bölüm Başlıkları:** Tüm bölümlerde (`Projects`, `About`, `Experience`, `Contact`) başlık boyutları `clamp(1.75rem, 3.8vw, 2.375rem)` aralığına ve `letter-spacing: -0.03em` ile `line-height: 1.25` standartlarına bağlandı.
-- **Hero Hiyerarşisi:** Başlık `clamp(2rem, 5vw, 3.75rem)` (-0.03em), unvan `clamp(1.5rem, 3.6vw, 2.5rem)` (-0.02em) ve tanıtım metni `clamp(1rem, 1.8vw, 1.1875rem)` (line-height: 1.7) ile katmanlandırıldı.
-- **Okunabilirlik & Metin Genişliği:** Uzun paragraflar için ideal satır uzunluğu (`max-width: 65ch` ve `560px`) tanımlandı; Türkçe ve İngilizce tüm metinlerde kelime taşmasını önleyen `overflow-wrap: break-word` ve `word-break: normal` kuralları uygulandı.
+- Kullanıcı tarafından tespit edilen küçük görsel ve etkileşim eksiklerinin giderilmesi.
+- Gerçek e-posta adresinin eklenmesi.
+- Gerekirse gerçek sosyal medya ve proje bağlantılarının güncellenmesi.
+- TR/EN metinlerinin son kez gözden geçirilmesi.
+- Masaüstü, tablet ve mobil görünümde kapsamlı kontrol.
+- Klavye erişilebilirliği ve odak davranışının kontrolü.
+- Lighthouse veya benzeri performans/erişilebilirlik denetimi.
 
-### 12.3. Bölüm Boşlukları
-- `tokens.css` içinde ritmik boşluk sistemi genişletildi (`--space-5: 20px`, `--space-10: 40px`, `--space-20: 80px`, `--space-28: 112px`, `--space-32: 128px`).
-- Bölüm dikey iç boşlukları kademelendirildi:
-  - Mobilde (320px–767px): `56px` üst / `72–80px` alt (kompakt ve akıcı).
-  - Tablette (768px–1023px): `72px` üst / `88–96px` alt.
-  - Masaüstünde (1024px+): `96px` üst / `112–120px` alt (ferah ve dengeli).
-- Bölüm başlığı ile içerik arasındaki mesafe `var(--space-8)` (32px) olarak standardize edildi.
+### İterasyon 12 — Yayına Alma ve Teslim
 
-### 12.4. Proje Kartı İyileştirmeleri
-- **Kart Gövdesi & Hover:** Kart hover durumunda `transform: translateY(-4px)`, `border-color: var(--border-accent)` ve `box-shadow: var(--card-shadow), 0 0 24px rgba(167, 139, 250, 0.12)` ile yumuşak bir yükselme efekti kazandı (180ms ease).
-- **Portfolio Website Butonu:** "GitHub’da incele ↗" butonu hover durumunda yukarı hafif yükselme (`translateY(-2px)`), ışıltılı gölge ve ok ikonunda `translate(2px, -2px)` mikro etkileşimine kavuştu; klavye için `outline: 2px solid var(--accent)` eklendi.
-- **TÜBİTAK 2209-A Durum Rozeti:** "Onaylandı — Yakında" rozeti dengeli ve dikkat çekici bir tasarıma kavuşturuldu; yeşil nokta ışıltısı (`--teal-mid`) ve hover border vurgusuyla abartısız bir araştırma önizlemesi sağlandı.
-- **Teknoloji Etiketleri:** `.techTag` öğelerine hover durumunda kenarlık vurgusu ve hafif arka plan aydınlatması eklendi.
+- Yayın platformunun seçilmesi: Vercel, Cloudflare Pages veya GitHub Pages.
+- Üretim derlemesinin canlı ortamda test edilmesi.
+- Alan adı, meta etiketler ve SEO kontrollerinin tamamlanması.
+- İlk canlı dağıtımın yapılması.
+- Canlı sitede TR/EN, mobil, masaüstü ve erişilebilirlik kontrollerinin yapılması.
 
-### 12.5. Hero ve CTA İyileştirmeleri
-- Hero içeriği (`.content`) ve görseli (`.artContainer`) arasındaki grid aralığı mobilde `var(--space-8)`, masaüstünde `var(--space-16)` olarak optimize edildi.
-- Durum rozeti (`.badge`) üzerine hafif hover border geçişi eklendi.
-- Birincil CTA butonuna parlaklık ve derinlik artırıcı hover gölgesi eklendi; ikincil CTA butonuna `box-shadow` ve arka plan geçişi entegre edildi.
-- Dekoratif mor SVG objesi mobilde maksimum `220px` genişliğe sabitlenerek küçük ekranlarda içerik bloklarını sıkıştırması ve alta itmesi engellendi.
+### İterasyon 13 — Kişisel AI Chatbot / Portföy Asistanı
 
-### 12.6. Header ve Footer İyileştirmeleri
-- **Header:** Masaüstü navigasyon bağlantılarına hover durumunda arka plan vurgusu (`--surface-highlight`), marka logosuna renk ve mikro yükselme geçişi sağlandı.
-- **Mobil Menü:** Çekmece menü linklerinin dokunma yüksekliği `min-height: 48px` ve `padding: 12px 18px` ile mobil dokunmatik standartlarına tam uygun hâle getirildi.
-- **Footer:** "AS" monogramı, sosyal medya butonları (44px dokunma alanı) ve "Başa dön" bağlantısı için hover yükselmesi (`translateY(-2px)`), gölge ve yüksek kontrastlı odak çizgisi sağlandı.
-
-### 12.7. Mikro Etkileşimler ve Erişilebilirlik
-- Tüm hover/active/focus geçişleri `150–220ms` aralığında (`--transition-fast`, `--transition-base`) tutuldu.
-- Klavye ile gezinmede `:focus-visible` standartlaştırılarak yüksek görünürlüklü odak çerçeveleri (`outline: 2px solid var(--accent); outline-offset: 3px`) entegre edildi.
-- `Contact` bölümündeki kopyalanabilir e-posta adresi (`.contact-email-text`) secondary bilgi kutucuğu olarak biçimlendirildi ve hover etkileşimi kazandı.
-- Tüm stil sayfalarında `@media (prefers-reduced-motion: reduce)` kuralları tanımlanarak hareket kısıtı tercih eden kullanıcılar için animasyon ve dönüşümler devre dışı bırakıldı.
-
-### 12.8. Responsive Doğrulama
-- 320px, 375px, 768px, 1024px ve 1440px genişliklerinde test edildi; hiçbir kırılımda yatay taşma (horizontal scrollbar) oluşmadığı doğrulandı.
-- TR/EN dil değişiminde metin uzunluklarının (`word-break: normal; overflow-wrap: break-word`) kartları veya grid yapısını bozmadığı doğrulandı.
-
-### 12.9. Test ve Doğrulama Sonuçları
-- `npm run lint`: ESLint 0 hata ve 0 uyarı ile tamamlandı.
-- `npm run typecheck`: TypeScript tip kontrolü 0 hata ile tamamlandı.
-- `npm test`: Node.js test runner ile 4/4 birim test başarıyla geçti.
-- `npm run build`: Vite ve `tsc -b` üretim derlemesi hatasız üretildi (dist).
-- Geliştirme sunucusu: `http://localhost:3000/` adresinde 200 OK yanıtı ile çalışıyor.
-
-### 12.10. Bilinen Sınırlamalar ve Sonraki Adımlar
-- **Kapsam Dışı Bırakılanlar:** Harici animasyon kütüphaneleri (Framer Motion, GSAP vb.), WebGL / 3D kütüphaneleri ve backend API'leri kapsam dışıdır.
-- **Sonraki Adım:** **İterasyon 6 — Yayına Alma ve Teslim:**
-  - Yayın platformunun seçilmesi ve bağlantıların yapılması.
-  - Canlı dağıtım ve son teslim kontrolleri.
+- Portföy asistanı ihtiyacının ve kapsamının netleştirilmesi.
+- Projeler, biyografi, eğitim ve iletişim konularında yanıt verebilecek yapı tasarımı.
+- Kullanılacak yapay zekâ servisinin, maliyetinin ve gizlilik politikasının değerlendirilmesi.
+- API anahtarı güvenliği ve kötüye kullanım korumalarının planlanması.
+- Ayrı bir iterasyon olarak uygulanması.
 
 ---
 
-## 13. Sonraki Aşamalar
-
-### İterasyon 6 — Yayına Alma ve Teslim
-
-- Yayın platformunun seçilmesi (Vercel / Cloudflare Pages / GitHub Pages).
-- GitHub depo ve gönderim durumunun kontrol edilmesi.
-- İlk canlı dağıtımın yapılması ve canlı testlerin tamamlanması.
-- README belgesinin son hâle getirilmesi.
-
-### İterasyon 7 — Görsel İyileştirme ve Animasyonlar
-
-- Hero’daki mor SVG dekoratif objenin yeniden tasarımı.
-- SVG/CSS ile derinlik, ışık ve görsel dengenin iyileştirilmesi.
-- `prefers-reduced-motion` korunarak mikro etkileşimlerin zenginleştirilmesi.
-
-### İterasyon 8 — Kişisel AI Chatbot / Portföy Asistanı
-
-- Portföy asistanı entegrasyonu (projeler, biyografi, iletişim yanıtları).
-
----
-
-## 14. Tahmini Kalan Çalışma Süresi
+## 17. Tahmini Kalan Çalışma Süresi
 
 Aşağıdaki süreler güncel planlama tahminleridir:
 
 | İterasyon | Tahmini aktif çalışma |
 |---|---:|
-| 6 — Yayın ve teslim | 2–4 saat |
-| 7 — Görsel iyileştirme ve animasyonlar | 4–8 saat |
-| 8 — Kişisel AI chatbot / portföy asistanı | 6–12 saat |
-| Toplam kalan | 12–24 saat |
+| 11 — Kalan arayüz eksikleri ve içerik tamamlama | 2–5 saat |
+| 12 — Yayına alma ve teslim | 2–4 saat |
+| 13 — Kişisel AI chatbot / portföy asistanı | 6–12 saat |
+| Toplam kalan | 10–21 saat |
