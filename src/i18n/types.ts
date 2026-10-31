@@ -39,7 +39,6 @@ export interface TranslationSchema {
   };
   landing: {
     sectionAria: string;
-    visualPlaceholderAria: string;
     enterPortfolio: string;
     enterPortfolioAria: string;
   };
@@ -59,13 +58,6 @@ export interface TranslationSchema {
       education: HeroMetricItem;
       research: HeroMetricItem;
       experience: HeroMetricItem;
-    };
-    quickLinks: {
-      label: string;
-      education: string;
-      certifications: string;
-      activities: string;
-      skills: string;
     };
     techOverview: {
       coreTitle: string;
@@ -142,7 +134,8 @@ export interface TranslationSchema {
       educationBadge: string;
       certifications: string;
       activities: string;
-      activitiesBadge: string;
+      activitiesRoleSingular: string;
+      activitiesRolePlural: string;
     };
     educationPanel: {
       degreeLabel: string;

@@ -3,12 +3,6 @@ import { portfolioData } from '../../data/portfolio';
 import { useLanguage } from '../../i18n/useLanguage';
 import styles from './Landing.module.css';
 
-/**
- * Set a public asset path (e.g. '/landing-portrait.jpg') when a dedicated
- * landing visual is ready; while null, renders the dark graphite placeholder frame.
- */
-const LANDING_VISUAL_SRC: string | null = null;
-
 export const Landing: React.FC = () => {
   const { t } = useLanguage();
 
@@ -40,26 +34,16 @@ export const Landing: React.FC = () => {
         <div className={styles.visualColumn}>
           <div className={styles.frameOuter}>
             <div className={styles.frameFocusGlow} aria-hidden="true" />
-            <div
-              className={styles.visualFrame}
-              role={LANDING_VISUAL_SRC ? undefined : 'img'}
-              aria-label={
-                LANDING_VISUAL_SRC ? undefined : t.landing.visualPlaceholderAria
-              }
-            >
-              {LANDING_VISUAL_SRC ? (
-                <img
-                  src={LANDING_VISUAL_SRC}
-                  alt={portfolioData.name}
-                  className={styles.visualImage}
-                  loading="eager"
-                  decoding="async"
-                />
-              ) : (
-                <div className={styles.placeholderSurface} aria-hidden="true">
-                  <div className={styles.placeholderInnerRim} />
-                </div>
-              )}
+            <div className={styles.visualFrame}>
+              <img
+                src="/profile.jpg"
+                alt={t.hero.photoAlt}
+                width="1516"
+                height="2184"
+                className={styles.visualImage}
+                loading="eager"
+                decoding="async"
+              />
             </div>
           </div>
         </div>

@@ -19,7 +19,6 @@ export const en: TranslationSchema = {
   },
   landing: {
     sectionAria: 'Landing page',
-    visualPlaceholderAria: 'Landing visual placeholder frame',
     enterPortfolio: 'Explore Portfolio',
     enterPortfolioAria: 'Proceed to main portfolio content',
   },
@@ -41,7 +40,7 @@ export const en: TranslationSchema = {
     metrics: {
       education: {
         label: 'B.SC. DEGREE',
-        value: 'İnönü Univ. · 2023–2028',
+        value: 'Computer Engineering',
       },
       research: {
         label: 'RESEARCH',
@@ -51,13 +50,6 @@ export const en: TranslationSchema = {
         label: 'INTERNSHIP & ORGS',
         value: '3 Certificates · 2 Orgs',
       },
-    },
-    quickLinks: {
-      label: 'Jump directly to:',
-      education: 'Education',
-      certifications: 'Certifications & Internship',
-      activities: 'Community Activities',
-      skills: 'Skill Details',
     },
     techOverview: {
       coreTitle: 'Core Technologies',
@@ -179,7 +171,8 @@ export const en: TranslationSchema = {
       educationBadge: 'B.Sc.',
       certifications: 'Certifications',
       activities: 'Community Activities',
-      activitiesBadge: '2 Orgs',
+      activitiesRoleSingular: '{count} Role',
+      activitiesRolePlural: '{count} Roles',
     },
     educationPanel: {
       degreeLabel: 'ACADEMIC DEGREE',

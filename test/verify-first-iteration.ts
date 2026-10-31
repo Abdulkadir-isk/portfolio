@@ -24,17 +24,53 @@ test('Identity data adheres to specifications', () => {
   assert.equal(portfolioData.education.university, 'İnönü University');
 });
 
-test('Separate About section is removed from navigation and i18n root', () => {
+test('Separate About section and Overview quickLinks are removed cleanly', () => {
   assert.equal('about' in tr.nav, false);
   assert.equal('about' in en.nav, false);
   assert.equal('about' in tr, false);
   assert.equal('about' in en, false);
+  assert.equal('quickLinks' in tr.hero, false);
+  assert.equal('quickLinks' in en.hero, false);
+});
+
+test('Community Activities role badge dynamically reflects real role counts in TR and EN', () => {
+  const trActivityRoleCount =
+    Object.keys(tr.experience.organizations.hsd.roles).length +
+    Object.keys(tr.experience.organizations.habitat.roles).length;
+  const enActivityRoleCount =
+    Object.keys(en.experience.organizations.hsd.roles).length +
+    Object.keys(en.experience.organizations.habitat.roles).length;
+
+  assert.equal(trActivityRoleCount, 4);
+  assert.equal(enActivityRoleCount, 4);
+
+  const formatTr = (count: number) =>
+    (count === 1
+      ? tr.credentials.tabs.activitiesRoleSingular
+      : tr.credentials.tabs.activitiesRolePlural
+    ).replace('{count}', String(count));
+
+  const formatEn = (count: number) =>
+    (count === 1
+      ? en.credentials.tabs.activitiesRoleSingular
+      : en.credentials.tabs.activitiesRolePlural
+    ).replace('{count}', String(count));
+
+  assert.equal(formatTr(1), '1 Rol');
+  assert.equal(formatEn(1), '1 Role');
+  assert.equal(formatTr(2), '2 Rol');
+  assert.equal(formatEn(2), '2 Roles');
+  assert.equal(formatTr(trActivityRoleCount), '4 Rol');
+  assert.equal(formatEn(enActivityRoleCount), '4 Roles');
 });
 
 test('Turkish translations match required texts and relocated personal overview data', () => {
   assert.equal(tr.landing.enterPortfolio, 'Portföyü Keşfet');
   assert.equal(tr.hero.availability, 'Yeni fikirlere açık');
   assert.equal(tr.hero.role, 'Yazılım Geliştirici');
+  assert.equal(tr.hero.metrics.education.value, 'Bilgisayar Müh.');
+  assert.equal(tr.credentials.educationPanel.university, 'İnönü Üniversitesi');
+  assert.equal(tr.credentials.educationPanel.dates, '08/2023 – 07/2028');
   assert.equal(
     tr.hero.intro,
     'Bilgisayar mühendisliği öğrencisiyim. React, TypeScript ve modern web teknolojileri üzerine çalışıyor, kişisel projeler ve araştırma alanlarımda gelişmeye devam ediyorum.'
@@ -77,6 +113,9 @@ test('English translations match required texts and relocated personal overview 
   assert.equal(en.landing.enterPortfolio, 'Explore Portfolio');
   assert.equal(en.hero.availability, 'Open to new ideas');
   assert.equal(en.hero.role, 'Software Developer');
+  assert.equal(en.hero.metrics.education.value, 'Computer Engineering');
+  assert.equal(en.credentials.educationPanel.university, 'İnönü University');
+  assert.equal(en.credentials.educationPanel.dates, '08/2023 – 07/2028');
   assert.equal(
     en.hero.intro,
     'I am a Computer Engineering student focused on React, TypeScript, and modern web technologies, continuing to grow through personal projects and research.'

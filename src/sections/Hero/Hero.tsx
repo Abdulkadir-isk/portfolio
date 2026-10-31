@@ -31,7 +31,7 @@ export const Hero: React.FC = () => {
   const { t } = useLanguage();
 
   const greeting = t.hero.greetingTemplate.replace('{name}', portfolioData.name);
-  const { metrics, quickLinks, techOverview, highlights } = t.hero;
+  const { metrics, techOverview, highlights } = t.hero;
 
   return (
     <section id="intro" className={styles.hero} aria-labelledby="intro-heading">
@@ -114,46 +114,6 @@ export const Hero: React.FC = () => {
               <a href="#contact" className={styles.secondaryCta}>
                 <span>{t.hero.contact}</span>
               </a>
-            </div>
-
-            {/* Direct Section & Credential Tab Links */}
-            <div className={styles.quickLinksRow}>
-              <span className={styles.quickLinksLabel}>{quickLinks.label}</span>
-              <div className={styles.quickLinksList}>
-                <a
-                  href="#credentials"
-                  className={styles.quickLink}
-                  onClick={() => selectCredentialTab('education')}
-                >
-                  {quickLinks.education}
-                </a>
-                <span className={styles.quickLinkDot} aria-hidden="true">
-                  ·
-                </span>
-                <a
-                  href="#credentials"
-                  className={styles.quickLink}
-                  onClick={() => selectCredentialTab('certifications')}
-                >
-                  {quickLinks.certifications}
-                </a>
-                <span className={styles.quickLinkDot} aria-hidden="true">
-                  ·
-                </span>
-                <a
-                  href="#credentials"
-                  className={styles.quickLink}
-                  onClick={() => selectCredentialTab('activities')}
-                >
-                  {quickLinks.activities}
-                </a>
-                <span className={styles.quickLinkDot} aria-hidden="true">
-                  ·
-                </span>
-                <a href="#skills" className={styles.quickLink}>
-                  {quickLinks.skills}
-                </a>
-              </div>
             </div>
           </div>
         </div>

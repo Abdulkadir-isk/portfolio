@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useLanguage } from '../../i18n/useLanguage';
 import styles from './Credentials.module.css';
 
@@ -9,13 +9,45 @@ const TAB_ORDER: CredentialTab[] = ['education', 'certifications', 'activities']
 export const Credentials: React.FC = () => {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<CredentialTab>('education');
+  const tabNavRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Partial<Record<CredentialTab, HTMLButtonElement | null>>>({});
+
+  const scrollTabIntoBar = useCallback((tab: CredentialTab) => {
+    const navEl = tabNavRef.current;
+    const btnEl = tabRefs.current[tab];
+    if (!navEl || !btnEl) return;
+    if (navEl.scrollWidth <= navEl.clientWidth) return;
+
+    const navRect = navEl.getBoundingClientRect();
+    const btnRect = btnEl.getBoundingClientRect();
+    const pad = 8;
+
+    if (btnRect.left < navRect.left + pad) {
+      navEl.scrollBy({
+        left: btnRect.left - navRect.left - pad,
+        behavior: 'smooth',
+      });
+    } else if (btnRect.right > navRect.right - pad) {
+      navEl.scrollBy({
+        left: btnRect.right - navRect.right + pad,
+        behavior: 'smooth',
+      });
+    }
+  }, []);
+
+  const selectTab = useCallback(
+    (tab: CredentialTab) => {
+      setActiveTab(tab);
+      scrollTabIntoBar(tab);
+    },
+    [scrollTabIntoBar]
+  );
 
   useEffect(() => {
     const handleSelectTab = (event: Event) => {
       const customEvent = event as CustomEvent<CredentialTab>;
       if (customEvent.detail && TAB_ORDER.includes(customEvent.detail)) {
-        setActiveTab(customEvent.detail);
+        selectTab(customEvent.detail);
       }
     };
 
@@ -23,7 +55,7 @@ export const Credentials: React.FC = () => {
     return () => {
       window.removeEventListener('portfolio:select-credential-tab', handleSelectTab);
     };
-  }, []);
+  }, [selectTab]);
 
   const certificates = [
     {
@@ -43,6 +75,41 @@ export const Credentials: React.FC = () => {
     },
   ];
 
+  const activityOrganizations = [
+    {
+      id: 'hsd',
+      name: t.experience.organizations.hsd.name,
+      location: t.credentials.activitiesPanel.hsdLocation,
+      roles: [
+        { id: 'hsd-vp', ...t.experience.organizations.hsd.roles.vp },
+        { id: 'hsd-member', ...t.experience.organizations.hsd.roles.member },
+      ],
+    },
+    {
+      id: 'habitat',
+      name: t.experience.organizations.habitat.name,
+      location: t.credentials.activitiesPanel.habitatLocation,
+      roles: [
+        { id: 'habitat-ai', ...t.experience.organizations.habitat.roles.ai },
+        { id: 'habitat-scratch', ...t.experience.organizations.habitat.roles.scratch },
+      ],
+    },
+  ];
+
+  const activityRoleCount = activityOrganizations.reduce(
+    (sum, org) => sum + org.roles.length,
+    0
+  );
+
+  const activitiesBadgeTemplate =
+    activityRoleCount === 1
+      ? t.credentials.tabs.activitiesRoleSingular
+      : t.credentials.tabs.activitiesRolePlural;
+  const activitiesBadgeText = activitiesBadgeTemplate.replace(
+    '{count}',
+    String(activityRoleCount)
+  );
+
   const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
     let nextIdx: number | null = null;
     if (e.key === 'ArrowRight') {
@@ -54,7 +121,7 @@ export const Credentials: React.FC = () => {
     }
     if (nextIdx !== null) {
       const nextTab = TAB_ORDER[nextIdx];
-      setActiveTab(nextTab);
+      selectTab(nextTab);
       tabRefs.current[nextTab]?.focus();
     }
   };
@@ -81,7 +148,12 @@ export const Credentials: React.FC = () => {
           </div>
 
           {/* Tab Navigation */}
-          <div className={styles.tabNav} role="tablist" aria-label={t.credentials.tabsAriaLabel}>
+          <div
+            ref={tabNavRef}
+            className={styles.tabNav}
+            role="tablist"
+            aria-label={t.credentials.tabsAriaLabel}
+          >
             <button
               ref={(el) => {
                 tabRefs.current.education = el;
@@ -93,7 +165,7 @@ export const Credentials: React.FC = () => {
               aria-controls="panel-edu"
               tabIndex={activeTab === 'education' ? 0 : -1}
               className={`${styles.tabBtn} ${activeTab === 'education' ? styles.activeTab : ''}`}
-              onClick={() => setActiveTab('education')}
+              onClick={() => selectTab('education')}
               onKeyDown={(e) => handleTabKeyDown(e, 0)}
             >
               <span>{t.credentials.tabs.education}</span>
@@ -111,7 +183,7 @@ export const Credentials: React.FC = () => {
               aria-controls="panel-certs"
               tabIndex={activeTab === 'certifications' ? 0 : -1}
               className={`${styles.tabBtn} ${activeTab === 'certifications' ? styles.activeTab : ''}`}
-              onClick={() => setActiveTab('certifications')}
+              onClick={() => selectTab('certifications')}
               onKeyDown={(e) => handleTabKeyDown(e, 1)}
             >
               <span>{t.credentials.tabs.certifications}</span>
@@ -129,11 +201,11 @@ export const Credentials: React.FC = () => {
               aria-controls="panel-acts"
               tabIndex={activeTab === 'activities' ? 0 : -1}
               className={`${styles.tabBtn} ${activeTab === 'activities' ? styles.activeTab : ''}`}
-              onClick={() => setActiveTab('activities')}
+              onClick={() => selectTab('activities')}
               onKeyDown={(e) => handleTabKeyDown(e, 2)}
             >
               <span>{t.credentials.tabs.activities}</span>
-              <span className={styles.tabBadge}>{t.credentials.tabs.activitiesBadge}</span>
+              <span className={styles.tabBadge}>{activitiesBadgeText}</span>
             </button>
           </div>
         </div>
@@ -218,77 +290,33 @@ export const Credentials: React.FC = () => {
           {/* TAB 3: TOPLULUK AKTİVİTELERİ */}
           {activeTab === 'activities' && (
             <div id="panel-acts" role="tabpanel" aria-labelledby="tab-acts" className={styles.activityList}>
-              {/* Organization 1: HSD İnönü */}
-              <article className={styles.activityCard}>
-                <div className={styles.activityOrgHeader}>
-                  <h3 className={styles.activityOrgName}>{t.experience.organizations.hsd.name}</h3>
-                  <span className={styles.activityLocation}>{t.credentials.activitiesPanel.hsdLocation}</span>
-                </div>
-
-                <div className={styles.roleBlock}>
-                  <div className={styles.roleHeaderRow}>
-                    <span className={styles.roleTitle}>{t.experience.organizations.hsd.roles.vp.title}</span>
-                    <span className={styles.roleDates}>{t.experience.organizations.hsd.roles.vp.dates}</span>
+              {activityOrganizations.map((org) => (
+                <article key={org.id} className={styles.activityCard}>
+                  <div className={styles.activityOrgHeader}>
+                    <h3 className={styles.activityOrgName}>{org.name}</h3>
+                    <span className={styles.activityLocation}>{org.location}</span>
                   </div>
-                  <ul className={styles.bulletsList}>
-                    {t.experience.organizations.hsd.roles.vp.bullets.map((bullet, idx) => (
-                      <li key={idx} className={styles.bulletItem}>
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
 
-                <div className={`${styles.roleBlock} ${styles.roleBlockSpaced}`}>
-                  <div className={styles.roleHeaderRow}>
-                    <span className={styles.roleTitle}>{t.experience.organizations.hsd.roles.member.title}</span>
-                    <span className={styles.roleDates}>{t.experience.organizations.hsd.roles.member.dates}</span>
-                  </div>
-                  <ul className={styles.bulletsList}>
-                    {t.experience.organizations.hsd.roles.member.bullets.map((bullet, idx) => (
-                      <li key={idx} className={styles.bulletItem}>
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-
-              {/* Organization 2: Habitat Association */}
-              <article className={styles.activityCard}>
-                <div className={styles.activityOrgHeader}>
-                  <h3 className={styles.activityOrgName}>{t.experience.organizations.habitat.name}</h3>
-                  <span className={styles.activityLocation}>{t.credentials.activitiesPanel.habitatLocation}</span>
-                </div>
-
-                <div className={styles.roleBlock}>
-                  <div className={styles.roleHeaderRow}>
-                    <span className={styles.roleTitle}>{t.experience.organizations.habitat.roles.ai.title}</span>
-                    <span className={styles.roleDates}>{t.experience.organizations.habitat.roles.ai.dates}</span>
-                  </div>
-                  <ul className={styles.bulletsList}>
-                    {t.experience.organizations.habitat.roles.ai.bullets.map((bullet, idx) => (
-                      <li key={idx} className={styles.bulletItem}>
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className={`${styles.roleBlock} ${styles.roleBlockSpaced}`}>
-                  <div className={styles.roleHeaderRow}>
-                    <span className={styles.roleTitle}>{t.experience.organizations.habitat.roles.scratch.title}</span>
-                    <span className={styles.roleDates}>{t.experience.organizations.habitat.roles.scratch.dates}</span>
-                  </div>
-                  <ul className={styles.bulletsList}>
-                    {t.experience.organizations.habitat.roles.scratch.bullets.map((bullet, idx) => (
-                      <li key={idx} className={styles.bulletItem}>
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
+                  {org.roles.map((role, roleIdx) => (
+                    <div
+                      key={role.id}
+                      className={`${styles.roleBlock} ${roleIdx > 0 ? styles.roleBlockSpaced : ''}`}
+                    >
+                      <div className={styles.roleHeaderRow}>
+                        <span className={styles.roleTitle}>{role.title}</span>
+                        <span className={styles.roleDates}>{role.dates}</span>
+                      </div>
+                      <ul className={styles.bulletsList}>
+                        {role.bullets.map((bullet, bulletIdx) => (
+                          <li key={bulletIdx} className={styles.bulletItem}>
+                            {bullet}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </article>
+              ))}
             </div>
           )}
         </div>

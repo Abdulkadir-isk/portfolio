@@ -19,7 +19,6 @@ export const tr: TranslationSchema = {
   },
   landing: {
     sectionAria: 'Açılış sayfası',
-    visualPlaceholderAria: 'Açılış görseli yer tutucu çerçevesi',
     enterPortfolio: 'Portföyü Keşfet',
     enterPortfolioAria: 'Portföyün ana içeriğine geç',
   },
@@ -41,7 +40,7 @@ export const tr: TranslationSchema = {
     metrics: {
       education: {
         label: 'LİSANS EĞİTİMİ',
-        value: 'İnönü Üni. · 2023–2028',
+        value: 'Bilgisayar Müh.',
       },
       research: {
         label: 'ARAŞTIRMA',
@@ -51,13 +50,6 @@ export const tr: TranslationSchema = {
         label: 'STAJ & TOPLULUK',
         value: '3 Sertifika · 2 Topluluk',
       },
-    },
-    quickLinks: {
-      label: 'Doğrudan geçiş:',
-      education: 'Eğitim',
-      certifications: 'Sertifikalar & Staj',
-      activities: 'Topluluk Aktiviteleri',
-      skills: 'Yetenek Detayları',
     },
     techOverview: {
       coreTitle: 'Güçlü olduğum teknolojiler',
@@ -179,7 +171,8 @@ export const tr: TranslationSchema = {
       educationBadge: 'Lisans',
       certifications: 'Sertifikalar',
       activities: 'Topluluk Aktiviteleri',
-      activitiesBadge: '2 Topluluk',
+      activitiesRoleSingular: '{count} Rol',
+      activitiesRolePlural: '{count} Rol',
     },
     educationPanel: {
       degreeLabel: 'AKADEMİK DERECE',
