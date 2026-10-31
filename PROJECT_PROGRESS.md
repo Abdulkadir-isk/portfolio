@@ -1,9 +1,9 @@
 # Yazılım Geliştirici Portföyü — Proje İlerleme Raporu
 
-**Rapor sürümü:** 4.0  
-**Son güncelleme:** 30 Ekim 2026  
-**Mevcut durum:** İterasyon 1, 2, 3, 4, 5A, 5B, 6, 7, 8, 9, 10 ve 10B tamamlandı.  
-**Sonraki aşama:** İterasyon 11 — Kalan arayüz eksikleri, içerik tamamlama ve yayına hazırlık.
+**Rapor sürümü:** 4.1  
+**Son güncelleme:** 31 Ekim 2026  
+**Mevcut durum:** İterasyon 1, 2, 3, 4, 5A, 5B, 6, 7, 8, 9, 10, 10B ve 11A tamamlandı.  
+**Sonraki aşama:** İterasyon 11’in kalan işleri — İçerik tamamlama, kapsamlı kalite kontrolleri ve yayına hazırlık.
 
 ## Proje Durumu Özeti
 
@@ -21,7 +21,8 @@
 | 9 | Tamamlandı | Sabit üst menü, kayan aktif bölüm göstergesi, proje geçiş efektleri, ScrollReveal, isim güncellemesi, renkli teknoloji logoları, yerleşim dengesi, kompakt iletişim bölümü ve yuvarlak profil fotoğrafı uygulandı. |
 | 10 | Tamamlandı | Referans esaslı menü switch davranışı düzeltildi; yerleşim, bölüm ritmi ve görsel hiyerarşi iyileştirildi. |
 | 10B | Tamamlandı | Ayrı Hakkımda bölümü kaldırıldı; birleşik Tanıtım/Overview bölümü oluşturuldu ve sade açılış/landing bölümü eklendi. |
-| 11 | Planlandı | Kalan arayüz eksikleri, gerçek iletişim bilgileri, içerik tamamlama, kalite kontrolleri ve yayına hazırlık. |
+| 11A | Tamamlandı | Credentials sekmeleri tek satıra alındı, dinamik rol rozeti eklendi, lisans özeti güncellendi, Doğrudan Geçiş alanı kaldırıldı ve Landing bölümüne mevcut profil fotoğrafı eklendi. |
+| 11 — Kalan işler | Planlandı | Gerçek iletişim bilgileri, içerik tamamlama, kapsamlı kalite kontrolleri ve yayına hazırlık. |
 
 ---
 
@@ -104,19 +105,25 @@ Aşağıdaki ilkeler benimsenmiştir:
 - Gerçek kişisel bilgi, proje, deneyim veya sosyal bağlantı sağlanmadıkça uydurma içerik eklenmez.
 - Planlanan işler, tamamlanmış işler gibi raporlanmaz.
 - Her iterasyonun sonunda bu rapor güncellenir.
+- Kullanıcı farklı bir talimat vermedikçe yalnızca `main` dalında çalışılır; Antigravity yeni dal oluşturmaz veya dal değiştirmez.
+- Stage, commit, push, merge ve diğer Git işlemleri kullanıcı tarafından yapılır.
+- Dokümantasyon güncellemeleri kullanıcı tarafından manuel olarak uygulanır.
 
 ### 1.7. Mevcut Proje Durumu
 
 | Konu | Durum |
 |---|---|
-| Aktif dal | `main` |
-| Güncel kod commit’i | `20e9cd8` |
-| İterasyon 1–10B | Tamamlandı |
+| Aktif ve tek yerel dal | `main` |
+| Son commit | `c840e09` — İterasyon 10B sonrası dokümantasyon güncellemesi |
+| Son kod commit’i | `20e9cd8` |
+| İterasyon 1–10B ve 11A | Tamamlandı |
+| İterasyon 11A Git durumu | Kod değişiklikleri `main` üzerinde korunuyor; henüz stage, commit veya push yapılmadı |
 | GitHub bağlantısı | Kuruldu |
-| GitHub’a gönderim | Henüz yapılmadı |
+| GitHub’a gönderim | İterasyon 10B sonrası `c840e09` dahil önceki commit’ler gönderildi; İterasyon 11A henüz gönderilmedi |
 | Canlı yayın | Yapılmadı |
 | AI asistanı | Planlandı; henüz uygulanmadı |
-| `design/green-orange` dalı | `main`’e merge edildi; henüz silinmedi |
+| `design/green-orange` dalı | `main`’e merge edildi; kullanıcı tarafından silindi |
+| `fix/credentials-landing` dalı | Commit edilmemiş değişiklikler korunarak `main`’e geçildi; kullanıcı tarafından silindi |
 
 ---
 
@@ -451,35 +458,112 @@ Aşağıdaki ilkeler benimsenmiştir:
 
 ---
 
-## 14. Git Durumu
+## 14. Tamamlanan İterasyon 11A
 
-| Konu | Durum |
+### 14.1. İterasyon Bilgileri
+
+| Alan | Bilgi |
 |---|---|
-| Aktif dal | `main` |
-| Önceki kararlı commit | `14726a0` |
-| Güncel kod commit’i | `20e9cd8` |
-| Commit mesajı | `feat(ui): add landing page, unified overview section, carbon-red theme, project showcase, skills panel and credentials tabs` |
-| Merge durumu | `design/green-orange` dalı `main` dalına çakışmasız şekilde merge edildi |
-| `main` durumu | `origin/main`’e göre 1 commit ileride |
-| `design/green-orange` dalı | `main` ile aynı commit’te; henüz silinmedi |
-| GitHub’a gönderim | Henüz yapılmadı |
-| Force push | Gerekmiyor |
-| Bu docs güncellemesi | Kullanıcı tarafından manuel olarak commit edilecek |
-| Planlanan docs commit mesajı | `docs: update progress report after iteration 10B` |
+| İterasyon adı | Credentials Sekmeleri, Tanıtım Özeti ve Landing Fotoğrafı Düzenlemeleri |
+| Durum | Tamamlandı |
+| Kapsam | Yalnızca beş arayüz düzenlemesi: tek satır sekmeler, dinamik rol rozeti, lisans özeti, Doğrudan Geçiş alanının kaldırılması ve Landing fotoğrafı |
+| Sonuç | Antigravity uygulama raporunda otomatik kontroller başarılı bildirildi; kullanıcı beş değişikliği görsel olarak inceleyip onayladı |
+
+### 14.2. Yapılan İşler
+
+- `Credentials` bölümündeki Eğitim, Sertifikalar ve Topluluk Aktiviteleri sekmeleri tek yatay satırda kalacak şekilde düzenlendi.
+- Sekme adları ve rozetlerin satıra bölünmesi engellendi; dar ekranlarda yalnızca sekme çubuğu için yatay kaydırma desteği eklendi.
+- Sayfanın genel içerik genişliği ve mevcut sekme sırası korundu.
+- Sabit “2 Topluluk” / “2 Orgs” rozeti kaldırıldı; rozet, listelenen kurumların altındaki toplam rol sayısından dinamik hesaplanacak şekilde güncellendi.
+- Mevcut veride HSD İnönü altında 2 ve Habitat Derneği altında 2 olmak üzere toplam 4 rol bulunduğundan rozet TR’de “4 Rol”, EN’de “4 Roles” gösteriyor.
+- Kişisel Tanıtım bölümündeki lisans özet değeri TR’de “Bilgisayar Müh.”, EN’de “Computer Engineering” olarak güncellendi.
+- Eğitim sekmesindeki tam üniversite adı, lisans başlığı ve eğitim tarihleri korundu.
+- Kişisel Tanıtım bölümündeki “Doğrudan Geçiş” başlığı ve hızlı bağlantı grubu kaldırıldı; ilgili kullanılmayan stil ve çeviri tanımları temizlendi.
+- Biyografi, metrikler, teknoloji şeridi, bilgi kartları, ana CTA butonları ve ortak sekme geçiş mekanizması korundu.
+- Landing (`#home`) bölümündeki görsel yer tutucuya mevcut `/profile.jpg` eklendi; yeni görsel dosyası oluşturulmadı.
+- Landing fotoğrafı mevcut çerçeve içinde oranı bozulmadan gösterilecek şekilde düzenlendi.
+- Tanıtım bölümündeki yuvarlak profil fotoğrafı ve mevcut kadrajı korundu.
+- Genel tema, üst menü, proje vitrini, yetenekler paneli, iletişim bölümü ve açılış animasyonu değiştirilmedi.
+
+### 14.3. Değişen Dosyalar
+
+- `src/i18n/types.ts`
+- `src/i18n/tr.ts`
+- `src/i18n/en.ts`
+- `src/sections/Credentials/Credentials.tsx`
+- `src/sections/Credentials/Credentials.module.css`
+- `src/sections/Hero/Hero.tsx`
+- `src/sections/Hero/Hero.module.css`
+- `src/sections/Landing/Landing.tsx`
+- `src/sections/Landing/Landing.module.css`
+- `test/verify-first-iteration.ts`
+
+### 14.4. Kontrol Sonuçları
+
+Antigravity’nin uygulama aşamasındaki raporuna göre:
+
+- `npm run lint` başarılı tamamlandı; 0 hata ve 0 uyarı bildirildi.
+- `npm run typecheck` başarılı tamamlandı.
+- `npm test` başarılı tamamlandı; 6/6 birim test geçti.
+- `npm run build` başarılı tamamlandı.
+- Testlerde hızlı bağlantı temizliği, dinamik rol rozeti hesabı ve TR/EN lisans özeti doğrulandı.
+
+Antigravity ortamında canlı tarayıcı erişimi bulunmadığı için görsel ve etkileşimli doğrulamalar uygulama raporunda yapılmış kabul edilmedi.
+
+Kullanıcı, uygulama sonrasında beş düzenlemenin görsel incelemesini tamamladı ve tamamını onayladı. Bu onay, tüm ekran genişlikleri, tarayıcılar ve erişilebilirlik senaryoları için kapsamlı denetim yapıldığı anlamına gelmez.
+
+Bu dokümantasyon güncellemesi sırasında otomatik kontroller yeniden çalıştırılmadı; yukarıdaki sonuçlar uygulama aşamasına aittir.
+
+### 14.5. Çalışma Dalı ve Kapsam Yönetimi
+
+- Uygulama başlangıçta `main` üzerindeki `c840e09` kaydından oluşturulan `fix/credentials-landing` dalında yapıldı.
+- Bu dalda yeni commit oluşturulmadı.
+- Kullanıcı, commit edilmemiş 10 dosyanın değişikliklerini koruyarak `main` dalına geçti.
+- `fix/credentials-landing` ve eski `design/green-orange` dalları kullanıcı tarafından silindi.
+- Son kontrolde tek yerel dal `main`, listelenen tek uzak dal `origin/main` olarak görüldü.
+- Antigravity, bundan sonra yeni dal oluşturmadan veya dal değiştirmeden yalnızca `main` üzerinde çalışacağını ve tüm Git işlemlerini kullanıcıya bırakacağını teyit etti.
+- `public/preview-comparison.html` ve orijinal `public/profile.jpg` dosyaları korundu.
+- İterasyon 11A, bu rapor hazırlanırken henüz commit veya push edilmedi.
 
 ---
 
-## 15. Bilinen Sınırlamalar ve Açık Maddeler
+## 15. Git Durumu
+
+| Konu | Durum |
+|---|---|
+| Aktif ve tek yerel dal | `main` |
+| Önceki kararlı commit | `14726a0` |
+| Son kod commit’i | `20e9cd8` |
+| Son kod commit mesajı | `feat(ui): add landing page, unified overview section, carbon-red theme, project showcase, skills panel and credentials tabs` |
+| Son commit | `c840e09` |
+| Son commit mesajı | `docs: update progress report after iteration 10B` |
+| Önceki merge durumu | `design/green-orange` dalı `main` dalına çakışmasız şekilde merge edildi |
+| `main` commit geçmişi | Son kontrolde `origin/main` ile güncel; HEAD `c840e09` |
+| İterasyon 11A kod değişiklikleri | 10 dosyada mevcut; henüz stage veya commit edilmedi |
+| `design/green-orange` dalı | Kullanıcı tarafından silindi |
+| `fix/credentials-landing` dalı | Değişiklikler korunarak `main`’e geçildikten sonra kullanıcı tarafından silindi |
+| Listelenen uzak dal | `origin/main` |
+| GitHub’a gönderim | `c840e09` dahil önceki commit’ler gönderildi; İterasyon 11A henüz gönderilmedi |
+| Force push | Gerekmiyor |
+| `public/preview-comparison.html` | Takip edilmiyor; planlanan commit’lerin dışında tutulacak |
+| Bu docs güncellemesi | Kullanıcı tarafından manuel olarak uygulanıp ayrı commit edilecek |
+| Planlanan kod commit mesajı | `feat(ui): refine credentials tabs, overview and landing photo` |
+| Planlanan docs commit mesajı | `docs: update progress report after iteration 11A` |
+| Commit ve push sorumluluğu | Kullanıcı |
+
+---
+
+## 16. Bilinen Sınırlamalar ve Açık Maddeler
 
 - İletişim bölümündeki e-posta adresi hâlâ örnek/yer tutucu değerdir: `abdkadirisk@example.com`. Yayın öncesinde gerçek e-posta adresiyle değiştirilmelidir.
-- `preview-comparison.html` dosyası geçici karşılaştırma önizlemesi olarak diskte korunmaktadır; son kod commit’ine dahil edilmedi.
-- Antigravity ortamında etkileşimli gerçek tarayıcı otomasyonu bulunmadığı için aşağıdaki kontroller tam olarak doğrulanamadı:
+- `public/preview-comparison.html` dosyası geçici karşılaştırma önizlemesi olarak diskte korunmaktadır; Git tarafından takip edilmemektedir ve planlanan commit’lere dahil edilmeyecektir.
+- İterasyon 11A’nın beş düzenlemesi kullanıcı tarafından görsel olarak onaylandı. Bununla birlikte Antigravity ortamında etkileşimli gerçek tarayıcı otomasyonu bulunmadığı için aşağıdaki kapsamlı kontroller henüz tamamlanmış kabul edilmemektedir:
   - Tüm ekran genişliklerinde görsel yerleşim ve yatay taşma kontrolü.
-  - Üst menü switch göstergesinin canlı tıklama ve kaydırma davranışı.
-  - TR/EN geçişinde menü göstergesinin canlı davranışı.
+  - Üst menü switch göstergesinin canlı tıklama ve kaydırma davranışının kapsamlı kontrolü.
+  - TR/EN geçişinde menü göstergesinin canlı davranışının kapsamlı kontrolü.
   - Proje vitrininin dokunmatik ve klavye etkileşimleri.
-  - ScrollReveal animasyonlarının canlı görünümü.
-  - Hero profil fotoğrafının farklı ekran boyutlarındaki kadrajı.
+  - ScrollReveal animasyonlarının kapsamlı canlı kontrolü.
+  - Hero ve Landing profil fotoğraflarının farklı ekran boyutlarındaki kadrajı.
   - Klavye odak gezintisi ve kapsamlı erişilebilirlik denetimi.
 - Java logosu ticari marka kısıtlamalarına tabidir. Kişisel portföy kullanımında risk görülürse sade, markasız bir ikonla değiştirilebilir.
 - AI asistanı henüz eklenmedi; ayrı bir iterasyonda değerlendirilecektir.
@@ -487,11 +571,12 @@ Aşağıdaki ilkeler benimsenmiştir:
 
 ---
 
-## 16. Sonraki Aşamalar
+## 17. Sonraki Aşamalar
 
-### İterasyon 11 — Kalan Arayüz Eksikleri ve İçerik Tamamlama
+### İterasyon 11 — Kalan İçerik Tamamlama ve Kalite Kontrolleri
 
-- Kullanıcı tarafından tespit edilen küçük görsel ve etkileşim eksiklerinin giderilmesi.
+- İterasyon 11A ile belirlenen beş arayüz düzenlemesi tamamlandı.
+- Kullanıcı tarafından yeni eksikler tespit edilirse yalnızca onaylanan kapsamda giderilmesi.
 - Gerçek e-posta adresinin eklenmesi.
 - Gerekirse gerçek sosyal medya ve proje bağlantılarının güncellenmesi.
 - TR/EN metinlerinin son kez gözden geçirilmesi.
@@ -517,13 +602,13 @@ Aşağıdaki ilkeler benimsenmiştir:
 
 ---
 
-## 17. Tahmini Kalan Çalışma Süresi
+## 18. Tahmini Kalan Çalışma Süresi
 
-Aşağıdaki süreler güncel planlama tahminleridir:
+Aşağıdaki süreler önceki rapordan korunan planlama tahminleridir; İterasyon 11A sonrasında yeniden değerlendirilmemiştir:
 
 | İterasyon | Tahmini aktif çalışma |
 |---|---:|
-| 11 — Kalan arayüz eksikleri ve içerik tamamlama | 2–5 saat |
+| 11 — Kalan içerik tamamlama ve kalite kontrolleri | 2–5 saat |
 | 12 — Yayına alma ve teslim | 2–4 saat |
 | 13 — Kişisel AI chatbot / portföy asistanı | 6–12 saat |
 | Toplam kalan | 10–21 saat |
